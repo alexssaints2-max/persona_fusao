@@ -22,8 +22,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
-      - run: npm run build
+      - name: Instalar dependencias
+        run: |
+          npm install --no-audit --no-fund --legacy-peer-deps > install.log 2>&1 || { tail -n 25 install.log | sed 's/^/::error::/'; exit 1; }
+      - name: Montar o site
+        run: |
+          npm run build > build.log 2>&1 || { grep -iE 'error|erro' build.log | head -n 25 | sed 's/^/::error::/'; tail -n 15 build.log | sed 's/^/::error::/'; exit 1; }
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/megaten-fusion-tool/browser
