@@ -28,9 +28,14 @@ jobs:
       - name: Montar o site
         run: |
           npm run build > build.log 2>&1 || { grep -iE 'error|erro' build.log | head -n 25 | sed 's/^/::error::/'; tail -n 15 build.log | sed 's/^/::error::/'; exit 1; }
+      - name: Juntar o site e a calculadora
+        run: |
+          mkdir -p _site
+          cp -r site/. _site/
+          cp -r dist/megaten-fusion-tool/browser _site/calculadora
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/megaten-fusion-tool/browser
+          path: _site
 
   deploy:
     needs: build

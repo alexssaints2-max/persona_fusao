@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada — Sala de Veludo</title>
+  <meta name="description" content="Calculadora de fusão, guias de Social Links, aulas e provas da série Persona, tudo em português.">
+  <meta name="theme-color" content="#0E1433">
+  <meta property="og:title" content="Sala de Veludo">
+  <meta property="og:description" content="Guias e ferramentas da série Persona em português.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilo.css">
+  <script>
+    (function () {
+      var l = window.location, raiz = '/calculadora';
+      if (l.pathname.indexOf(raiz + '/') === 0) {
+        var caminho = encodeURIComponent(l.pathname.slice(raiz.length));
+        var busca = (l.search + '&csr=' + caminho).slice(1);
+        l.replace(l.protocol + '//' + l.host + raiz + '/?' + busca + l.hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+<header class="topo">
+  <nav class="conteudo" aria-label="Principal">
+    <a class="marca" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#E2B857" stroke-width="1.5" aria-hidden="true"><rect x="7" y="3" width="18" height="26" rx="2"/><path d="M16 9l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg>Sala de Veludo</a>
+    <div class="menu">
+      <a href="/calculadora/p4g/personas">Calculadora de fusão</a>
+      <span class="em-breve" title="Em breve">Social Links</span>
+      <span class="em-breve" title="Em breve">Aulas e provas</span>
+      <span class="em-breve" title="Em breve">Personagens</span>
+    </div>
+  </nav>
+</header>
+<main class="conteudo nao-encontrada">
+  <h1>Esta porta não leva a lugar nenhum</h1>
+  <p class="secao-intro">A página que você procurou não existe ou mudou de endereço.</p>
+  <div class="botoes">
+    <a class="botao botao-ouro" href="/">Voltar ao início</a>
+    <a class="botao botao-contorno" href="/calculadora/p4g/personas">Abrir a calculadora</a>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="conteudo">
+    <div class="rodape-texto">
+      <span class="marca">Sala de Veludo</span>
+      <span>Site de fã, sem afiliação com a Atlus ou a SEGA. Persona e todos os nomes relacionados pertencem aos seus respectivos donos.</span>
+    </div>
+    <div class="rodape-links">
+      <a href="/">Início</a>
+      <a href="/calculadora/p4g/personas">Calculadora de fusão</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+:root {
+  --fundo: #0E1433;
+  --fundo-escuro: #0B1029;
+  --cartao: #161D45;
+  --carta: #1B2356;
+  --borda: #2A3366;
+  --borda-forte: #4A5596;
+  --texto: #F4EEDF;
+  --texto-suave: #C9C5DA;
+  --texto-apagado: #AEB4D8;
+  --ouro: #E2B857;
+  --ouro-claro: #F4D58A;
+  --titulo: 'Cormorant Garamond', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { color: var(--ouro); text-decoration: none; }
+a:hover { color: var(--ouro-claro); }
+img { max-width: 100%; display: block; }
+
+.conteudo { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Cabeçalho */
+.topo { background: var(--fundo-escuro); border-bottom: 1px solid var(--borda); }
+.topo nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+.marca { display: flex; align-items: center; gap: 12px; color: var(--texto); font-family: var(--titulo); font-size: 26px; font-weight: 700; }
+.marca:hover { color: var(--texto); }
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px; }
+.menu a { color: #D9D4E8; }
+.menu a:hover { color: var(--ouro); }
+.menu .em-breve { color: #8D92B8; cursor: default; }
+
+/* Botões */
+.botao { display: inline-block; padding: 14px 24px; border-radius: 8px; font-weight: 600; }
+.botao-ouro { background: var(--ouro); color: var(--fundo); }
+.botao-ouro:hover { background: var(--ouro-claro); color: var(--fundo); }
+.botao-contorno { border: 1px solid var(--borda-forte); color: var(--texto); font-weight: 500; }
+.botao-contorno:hover { border-color: var(--ouro); color: var(--ouro); }
+
+/* Destaque */
+.destaque { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 72px; padding-bottom: 56px; }
+.destaque-texto { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.chapeu { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--ouro); }
+h1 { margin: 0; font-family: var(--titulo); font-size: clamp(40px, 6vw, 60px); line-height: 1.05; font-weight: 700; }
+.destaque p.sub { margin: 0; font-size: 18px; color: var(--texto-suave); max-width: 560px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.aviso { margin-top: 12px; padding: 14px 18px; background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: #E4E0F0; }
+.selo { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fundo); background: var(--ouro); padding: 3px 10px; border-radius: 99px; }
+.destaque-carta { flex: 1 1 280px; display: flex; justify-content: center; }
+.destaque-carta img { width: 280px; height: auto; border-radius: 14px; }
+
+/* Seções */
+.secao { padding-top: 32px; padding-bottom: 56px; }
+.secao-faixa { background: var(--fundo-escuro); border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+h2 { margin: 0 0 8px; font-family: var(--titulo); font-size: 40px; line-height: 1.15; font-weight: 700; }
+.secao-intro { margin: 0 0 28px; color: var(--texto-suave); }
+
+/* Ferramentas */
+.grade { display: flex; flex-wrap: wrap; gap: 20px; }
+.ferramenta { flex: 1 1 210px; min-width: 0; padding: 22px; background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; color: var(--texto); display: flex; flex-direction: column; gap: 10px; }
+a.ferramenta:hover { border-color: var(--ouro); color: var(--texto); }
+.ferramenta .num { font-family: var(--titulo); font-size: 34px; line-height: 1; color: var(--ouro); }
+.ferramenta strong { font-size: 18px; font-weight: 600; }
+.ferramenta span.desc { font-size: 14px; color: #BDB9D0; }
+.ferramenta .estado { margin-top: auto; font-size: 13px; font-weight: 600; color: var(--ouro); }
+.ferramenta .estado.breve { color: var(--texto-apagado); }
+
+/* Cartas de arcana */
+.cartas { display: flex; flex-wrap: wrap; gap: 16px; }
+.carta { flex: 1 1 120px; max-width: 150px; min-width: 110px; aspect-ratio: 2 / 3; border: 1.5px solid var(--ouro); border-radius: 10px; background: var(--carta); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.carta .arte { flex: 1; border: 1px dashed var(--borda-forte); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--titulo); font-size: 30px; color: var(--ouro); overflow: hidden; }
+.carta .arte img { width: 100%; height: 100%; object-fit: cover; }
+.carta .arte.com-imagem { border: 0; }
+.carta .nome { text-align: center; font-size: 13px; font-weight: 600; }
+
+/* Rodapé */
+.rodape { background: var(--fundo-escuro); border-top: 1px solid var(--borda); }
+.rodape .conteudo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-top: 32px; padding-bottom: 32px; font-size: 14px; color: #B4B0C8; }
+.rodape-texto { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.rodape-texto .marca { font-size: 22px; }
+.rodape-links { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: flex-start; }
+
+/* Página não encontrada */
+.nao-encontrada { min-height: 60vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; padding-top: 72px; padding-bottom: 72px; }
+
+@media (max-width: 600px) {
+  .destaque { padding-top: 40px; gap: 32px; }
+  h2 { font-size: 32px; }
+}
