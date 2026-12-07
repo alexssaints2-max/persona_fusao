@@ -117,3 +117,8 @@ a.ferramenta:hover { border-color: var(--ouro); color: var(--texto); }
 .lista { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: #E4E0F0; }
 .lista strong { color: var(--texto); }
 .fontes { margin: 0; padding-left: 20px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+
+/* Cor de destaque por jogo */
+.tema-p4 { --ouro: #FFD43B; --ouro-claro: #FFE47A; }
+.tema-p4 .topo { border-top: 4px solid #FFD43B; }
+.artigo thead th { background: var(--fundo-escuro); color: var(--texto-apagado); font-size: 13px; }

@@ -19,7 +19,7 @@
     "FusionChart": ["Fusion Chart", "合体表", "合体表", "합체표", "Tabela de fusão"],
     "RecipGenerator": ["Recipe Generator", "合体レシピ", "合体配方生成", "합체 레시피 생성기", "Gerador de receitas"],
     "FusionSettings": ["Fusion Settings", "DLC", "合成设置", "합체 설정", "Configurações de fusão"],
-    "FusionCalculator": [" Fusion Calculator", " 合体アプリ", " 合体计算工具", " 합체 계산기", " — Calculadora de fusão"]
+    "FusionCalculator": [" Fusion Calculator", " 合体アプリ", " 合体计算工具", " 합체 계산기", " — Calculadora de fusão (fusion calculator)"]
   },
   "DemonInheritsComponent": {
     "SkillAffinities": ["Affinities", "スキル適正", "Affinities", "Affinities", "Afinidades"]
