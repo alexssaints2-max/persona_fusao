@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://saladeveludo.com.br/sitemap.xml

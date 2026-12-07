@@ -97,3 +97,23 @@ a.ferramenta:hover { border-color: var(--ouro); color: var(--texto); }
   .destaque { padding-top: 40px; gap: 32px; }
   h2 { font-size: 32px; }
 }
+
+/* Artigos */
+.artigo { max-width: 820px; padding-top: 56px; padding-bottom: 72px; }
+.artigo h1 { margin: 8px 0 12px; }
+.artigo h2 { font-size: 32px; margin: 48px 0 12px; }
+.artigo p { margin: 0 0 16px; color: #E4E0F0; }
+.artigo .atualizado { font-size: 14px; color: var(--texto-apagado); }
+.artigo .lead { font-size: 19px; color: var(--texto); }
+.video { margin: 32px 0 8px; }
+.video-quadro { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--borda); background: #000; }
+.video-quadro iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video figcaption { margin-top: 10px; font-size: 14px; color: var(--texto-apagado); }
+.tabela-caixa { overflow-x: auto; border: 1px solid var(--borda); border-radius: 12px; }
+.artigo table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.artigo th, .artigo td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--borda); }
+.artigo tr:last-child th, .artigo tr:last-child td { border-bottom: 0; }
+.artigo th { width: 30%; color: var(--ouro); font-weight: 600; background: var(--cartao); }
+.lista { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: #E4E0F0; }
+.lista strong { color: var(--texto); }
+.fontes { margin: 0; padding-left: 20px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
