@@ -143,3 +143,12 @@ a.carta:hover { border-color: var(--ouro-claro); color: var(--texto); }
 .tag { font-size: 12px; font-weight: 600; color: var(--fundo); background: var(--ouro); padding: 1px 8px; border-radius: 99px; }
 .artigo .sl-como { font-size: 15px; color: var(--texto-suave); }
 .artigo .aviso { margin: 8px 0 8px; }
+
+/* Cartas com arte */
+.sl-carta { flex-basis: 96px; height: auto; min-height: 144px; }
+.sl-carta.com-imagem { border: 0; background: none; padding: 0; }
+.sl-carta.com-imagem img { width: 96px; height: auto; border-radius: 8px; }
+.carta .arte.com-imagem img { object-fit: cover; object-position: top; }
+@media (max-width: 600px) {
+  .sl { flex-direction: column; }
+}
