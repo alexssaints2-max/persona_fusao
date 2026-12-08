@@ -1,0 +1,148 @@
+"""Gera as páginas de respostas dos Social Links do Persona 4 Golden.
+
+Uso: python3 ferramentas/gerar_social_links.py
+Lê dados/p4g_social_links.py e escreve site/persona-4-golden/social-links/<personagem>/index.html,
+liga cada página na lista de Social Links e atualiza o sitemap.
+"""
+import html
+import os
+import re
+import sys
+from datetime import date
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, 'dados'))
+from p4g_social_links import PERSONAGENS  # noqa: E402
+
+SITE = os.path.join(RAIZ, 'site')
+LISTA = os.path.join(SITE, 'persona-4-golden', 'social-links', 'index.html')
+HOJE = date.today().isoformat()
+FONTES = [
+    ('RPG Site', 'https://www.rpgsite.net/feature/9850-persona-4-golden-social-link-guide-dialogue-options-love-interests-and-full-s-link-walkthroughs'),
+    ('ClutchPoints', 'https://clutchpoints.com/gaming/chie-satonaka-chariot-social-link-guide'),
+    ('GameRiv', 'https://gameriv.com/persona-4-golden-max-rank-all-social-links/'),
+    ('Final Weapon', 'https://finalweapon.net/2023/01/18/persona-4-golden-p4g-chie-chariot-social-link-guide'),
+]
+SEM_FALA = ('All choices', 'Other choices')
+
+e = html.escape
+
+
+def carta_html(slug, nome, largura):
+    arq = os.path.join(SITE, 'img', 'cartas', f'{slug}-240.webp')
+    if not os.path.exists(arq):
+        return ''
+    alt = f'Carta de tarô da arcana de {nome}'
+    return (f'<img src="/img/cartas/{slug}-240.webp" srcset="/img/cartas/{slug}-240.webp 240w, '
+            f'/img/cartas/{slug}-480.webp 480w" sizes="{largura}px" alt="{e(alt)}" width="{largura}" loading="lazy">')
+
+
+def momento_html(mo):
+    if mo['fala'] in SEM_FALA:
+        return f'      <li class="momento nota">{e(mo["obs"] or "Qualquer resposta serve.")}</li>'
+    partes = ['      <li class="momento">',
+              f'        <p class="fala" lang="en">“{e(mo["fala"])}”</p>',
+              f'        <p class="fala-pt">{e(mo["fala_pt"])}</p>']
+    if mo['escolha']:
+        partes.append('        <ul class="escolhas">')
+        for en, pt, efeito in mo['escolha']:
+            partes.append(f'          <li><span class="resp" lang="en">{e(en)}</span> <span class="resp-pt">({e(pt)})</span> <span class="efeito">{e(efeito)}</span></li>')
+        partes.append('        </ul>')
+    elif mo['resp'] is None:
+        partes.append('        <p class="resposta qualquer">Qualquer resposta serve.</p>')
+    else:
+        pts = f'<span class="pts">+{mo["pts"]}</span>' if mo['pts'] else ''
+        partes.append(f'        <p class="resposta"><span class="resp" lang="en">{e(mo["resp"])}</span> {pts}</p>')
+        partes.append(f'        <p class="resp-pt">{e(mo["resp_pt"])}</p>')
+    if mo['obs'] and mo['fala'] not in SEM_FALA:
+        partes.append(f'        <p class="obs">{e(mo["obs"])}</p>')
+    partes.append('      </li>')
+    return '\n'.join(partes)
+
+
+def pagina(p, cab, rodape, todos):
+    titulo = f'{p["nome"]} Social Link no Persona 4 Golden: respostas rank a rank (answers) — Sala de Veludo'
+    desc = (f'Respostas do Social Link de {p["nome"]} ({p["arcana"]}, {p["arcana_en"]}) no Persona 4 Golden: '
+            f'a melhor resposta de cada rank com os pontos, tradução em português, dias, locais e romance.')
+    c = re.sub(r'<title>.*?</title>', f'<title>{e(titulo)}</title>', cab)
+    c = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{e(desc)}">', c)
+    c = re.sub(r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{e(p["nome"])}: respostas do Social Link">', c)
+    info = [('Como começa', p['inicio']), ('Dias', p['dias']), ('Onde encontrar', p['local']), ('Rank 10', p['recompensa'])]
+    if p.get('romance'):
+        info.append(('Romance', p['romance_nota']))
+    linhas = '\n'.join(f'      <tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a, b in info)
+    alerta = f'  <div class="aviso"><span class="selo">Atenção</span><span>{e(p["alerta"])}</span></div>\n' if p.get('alerta') else ''
+    ranks = []
+    for nome, momentos in p['ranks']:
+        ranks.append(f'  <section class="rank">\n    <h2>Rank {e(nome)}</h2>\n    <ul class="momentos">\n'
+                     + '\n'.join(momento_html(mo) for mo in momentos) + '\n    </ul>\n  </section>')
+    outros = ' · '.join(f'<a href="/persona-4-golden/social-links/{o["slug"]}/">{e(o["nome"])}</a>' for o in todos if o['slug'] != p['slug'])
+    fontes = '\n'.join(f'    <li><a href="{u}" rel="nofollow noopener" target="_blank">{e(n)}</a></li>' for n, u in FONTES)
+    carta = carta_html(p['slug'], p['nome'], 160)
+    corpo = f'''<main class="conteudo artigo pagina-sl">
+  <p class="trilha"><a href="/persona-4-golden/social-links/">Social Links do Persona 4 Golden</a> › {e(p["nome"])}</p>
+  <div class="sl-topo">
+    {f'<div class="sl-topo-carta">{carta}</div>' if carta else ''}
+    <div>
+      <p class="chapeu">{e(p["numero"])} · {e(p["arcana"])} ({e(p["arcana_en"])})</p>
+      <h1>{e(p["nome"])}: respostas do Social Link</h1>
+      <p class="lead">A melhor resposta de cada rank, com os pontos que ela dá. As falas aparecem em inglês, como no jogo, com a tradução embaixo.</p>
+    </div>
+  </div>
+  <div class="tabela-caixa">
+  <table>
+    <tbody>
+{linhas}
+    </tbody>
+  </table>
+  </div>
+{alerta}  <p class="dica"><strong>Dica:</strong> leve uma Persona da arcana {e(p["arcana"])} ({e(p["arcana_en"])}) quando for encontrar {e(p["nome"].split()[0])}. Os pontos desta página contam com isso; sem ela, você ganha menos.</p>
+{chr(10).join(ranks)}
+  <h2>Outros Social Links</h2>
+  <p class="outros">{outros}</p>
+  <h2>Fontes</h2>
+  <p>Respostas e pontos conferidos em mais de uma fonte. As falas são do jogo; as traduções são da Sala de Veludo.</p>
+  <ul class="fontes">
+{fontes}
+  </ul>
+</main>
+'''
+    return c + corpo + rodape
+
+
+def main():
+    lista = open(LISTA, encoding='utf-8').read()
+    cab = lista[:lista.index('<main')]
+    rodape = lista[lista.index('<footer'):]
+    for p in PERSONAGENS:
+        pasta = os.path.join(SITE, 'persona-4-golden', 'social-links', p['slug'])
+        os.makedirs(pasta, exist_ok=True)
+        with open(os.path.join(pasta, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(pagina(p, cab, rodape, PERSONAGENS))
+        # liga a página na lista
+        padrao = re.compile(r'(<article class="sl" id="' + re.escape(p['slug']) + r'">.*?<p class="sl-como">.*?</p>)(\s*<p class="sl-link">.*?</p>)?', re.S)
+        link = f'\n        <p class="sl-link"><a href="/persona-4-golden/social-links/{p["slug"]}/">Ver as respostas rank a rank</a></p>'
+        lista, n = padrao.subn(lambda m: m.group(1) + link, lista)
+        assert n == 1, p['slug']
+    lista = lista.replace('<span>As melhores respostas de cada rank, personagem por personagem, entram nesta página.</span>',
+                          '<span>As respostas rank a rank estão chegando aos poucos. Os personagens com o link "Ver as respostas rank a rank" já estão prontos.</span>')
+    open(LISTA, 'w', encoding='utf-8').write(lista)
+    # cartas da página inicial levam direto às respostas
+    ini_arq = os.path.join(SITE, 'index.html')
+    ini = open(ini_arq, encoding='utf-8').read()
+    for p in PERSONAGENS:
+        ini = ini.replace(f'href="/persona-4-golden/social-links/#{p["slug"]}"', f'href="/persona-4-golden/social-links/{p["slug"]}/"')
+    open(ini_arq, 'w', encoding='utf-8').write(ini)
+    # sitemap
+    sm_arq = os.path.join(SITE, 'sitemap.xml')
+    sm = open(sm_arq, encoding='utf-8').read()
+    for p in PERSONAGENS:
+        url = f'https://saladeveludo.com.br/persona-4-golden/social-links/{p["slug"]}/'
+        if url not in sm:
+            sm = sm.replace('</urlset>', f'  <url><loc>{url}</loc><lastmod>{HOJE}</lastmod></url>\n</urlset>')
+    open(sm_arq, 'w', encoding='utf-8').write(sm)
+    print('Páginas geradas:', ', '.join(p['slug'] for p in PERSONAGENS))
+
+
+if __name__ == '__main__':
+    main()

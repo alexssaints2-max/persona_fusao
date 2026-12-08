@@ -152,3 +152,28 @@ a.carta:hover { border-color: var(--ouro-claro); color: var(--texto); }
 @media (max-width: 600px) {
   .sl { flex-direction: column; }
 }
+
+/* Páginas de respostas dos Social Links */
+.trilha { font-size: 14px; color: var(--texto-apagado); margin: 0 0 16px; }
+.sl-topo { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; margin-bottom: 24px; }
+.sl-topo-carta img { width: 160px; height: auto; border-radius: 10px; }
+.sl-topo > div:last-child { flex: 1 1 320px; min-width: 0; }
+.artigo .dica { margin-top: 20px; padding: 14px 18px; border-left: 3px solid var(--ouro); background: var(--cartao); border-radius: 0; }
+.rank h2 { font-size: 28px; margin-top: 40px; }
+.momentos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.momento { padding: 16px 18px; background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; }
+.momento.nota { color: var(--texto-suave); font-size: 15px; }
+.artigo .momento p { margin: 0; }
+.artigo .fala { font-style: italic; color: var(--texto); }
+.artigo .fala-pt { font-size: 14px; color: var(--texto-apagado); margin-top: 2px; }
+.artigo .resposta { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.resp { font-weight: 600; color: var(--ouro); }
+.resposta .resp::before { content: "✓ "; }
+.pts { font-size: 13px; font-weight: 600; color: var(--fundo); background: var(--ouro); padding: 1px 8px; border-radius: 99px; }
+.artigo .resp-pt { font-size: 14px; color: var(--texto-suave); }
+.artigo .resposta.qualquer { color: var(--texto-suave); font-weight: 500; }
+.artigo .obs { margin-top: 8px; font-size: 14px; color: var(--texto-apagado); }
+.escolhas { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.efeito { font-size: 12px; font-weight: 600; color: var(--fundo); background: var(--texto-apagado); padding: 1px 8px; border-radius: 99px; margin-left: 4px; }
+.artigo .sl-link { margin-top: 8px; font-weight: 600; }
+.outros { line-height: 2; }
