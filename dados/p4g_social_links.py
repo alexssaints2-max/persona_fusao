@@ -228,7 +228,7 @@ PERSONAGENS = [
  'local': 'Encontre a Marie na Velvet Room.',
  'recompensa': 'No rank 10 você recebe o Bamboo Comb, que libera a fusão de Kaguya, e acesso a uma dungeon secreta extra.',
  'romance_nota': 'O romance é decidido no rank 8 para 9.',
- 'alerta': 'O rank 4 para 5 só fica disponível depois que a Rise entra no grupo, em 24 de julho.',
+ 'alerta': 'O rank 4 para 5 só fica disponível depois que a Rise entra no grupo, em 24 de julho. Para liberar a dungeon extra do Golden, chegue ao rank 10 antes de 23 de dezembro.',
  'ranks': [
   ('1 → 2', [
     m('All choices', 'Todas as escolhas', QUALQUER, obs='Há muitas escolhas, mas nenhuma vale pontos.'),

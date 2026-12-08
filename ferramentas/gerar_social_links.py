@@ -12,7 +12,10 @@ from datetime import date
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, 'dados'))
-from p4g_social_links import PERSONAGENS  # noqa: E402
+from p4g_social_links import PERSONAGENS as P1  # noqa: E402
+from p4g_social_links_2 import PERSONAGENS_2 as P2  # noqa: E402
+
+PERSONAGENS = P1 + P2
 
 SITE = os.path.join(RAIZ, 'site')
 LISTA = os.path.join(SITE, 'persona-4-golden', 'social-links', 'index.html')
@@ -73,9 +76,17 @@ def pagina(p, cab, rodape, todos):
     linhas = '\n'.join(f'      <tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a, b in info)
     alerta = f'  <div class="aviso"><span class="selo">Atenção</span><span>{e(p["alerta"])}</span></div>\n' if p.get('alerta') else ''
     ranks = []
-    for nome, momentos in p['ranks']:
-        ranks.append(f'  <section class="rank">\n    <h2>Rank {e(nome)}</h2>\n    <ul class="momentos">\n'
-                     + '\n'.join(momento_html(mo) for mo in momentos) + '\n    </ul>\n  </section>')
+    rotas = p.get('rotas') or [(None, p['ranks'])]
+    if p.get('rotas'):
+        nomes = ' ou '.join(f'<a href="#rota-{i}">{e(r[0])}</a>' for i, r in enumerate(rotas))
+        ranks.append(f'  <p class="rotas-indice">Este Social Link tem duas rotas, conforme o clube que você escolhe: {nomes}.</p>')
+    for i, (rota, lista_ranks) in enumerate(rotas):
+        nivel = 'h3' if rota else 'h2'
+        if rota:
+            ranks.append(f'  <h2 class="rota" id="rota-{i}">{e(rota)}</h2>')
+        for nome, momentos in lista_ranks:
+            ranks.append(f'  <section class="rank">\n    <{nivel}>Rank {e(nome)}</{nivel}>\n    <ul class="momentos">\n'
+                         + '\n'.join(momento_html(mo) for mo in momentos) + '\n    </ul>\n  </section>')
     outros = ' · '.join(f'<a href="/persona-4-golden/social-links/{o["slug"]}/">{e(o["nome"])}</a>' for o in todos if o['slug'] != p['slug'])
     fontes = '\n'.join(f'    <li><a href="{u}" rel="nofollow noopener" target="_blank">{e(n)}</a></li>' for n, u in FONTES)
     carta = carta_html(p['slug'], p['nome'], 160)
@@ -96,7 +107,7 @@ def pagina(p, cab, rodape, todos):
     </tbody>
   </table>
   </div>
-{alerta}  <p class="dica"><strong>Dica:</strong> leve uma Persona da arcana {e(p["arcana"])} ({e(p["arcana_en"])}) quando for encontrar {e(p["nome"].split()[0])}. Os pontos desta página contam com isso; sem ela, você ganha menos.</p>
+{alerta}  <p class="dica"><strong>Dica:</strong> leve uma Persona da arcana {e(p["arcana"])} ({e(p["arcana_en"])}) nos encontros deste Social Link. Os pontos desta página contam com isso; sem ela, você ganha menos.</p>
 {chr(10).join(ranks)}
   <h2>Outros Social Links</h2>
   <p class="outros">{outros}</p>

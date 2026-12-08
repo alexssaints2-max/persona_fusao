@@ -177,3 +177,6 @@ a.carta:hover { border-color: var(--ouro-claro); color: var(--texto); }
 .efeito { font-size: 12px; font-weight: 600; color: var(--fundo); background: var(--texto-apagado); padding: 1px 8px; border-radius: 99px; margin-left: 4px; }
 .artigo .sl-link { margin-top: 8px; font-weight: 600; }
 .outros { line-height: 2; }
+.rota { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--borda); }
+.rank h3 { font-family: var(--titulo); font-size: 26px; margin: 32px 0 12px; }
+.rotas-indice { margin-top: 24px; }
