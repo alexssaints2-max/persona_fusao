@@ -33,6 +33,10 @@ jobs:
           mkdir -p _site
           cp -r site/. _site/
           cp -r dist/megaten-fusion-tool/browser _site/calculadora
+          mkdir -p _site/calculadora/pt-br/p4g
+          for rota in personas shadows skills chart recipes settings; do
+            cp _site/calculadora/index.html "_site/calculadora/pt-br/p4g/$rota.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
