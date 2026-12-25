@@ -218,3 +218,37 @@ body, body.tema-p4 {
 @media (prefers-reduced-motion: reduce) { .flip-interno { transition: none; } }
 .tabela-caixa { background: #161D45; }
 .flip-verso::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px #FFD43B; pointer-events: none; }
+
+/* Página inicial da série: fundo azul-veludo */
+body.tema-serie {
+  --texto: #F4EEDF; --texto-suave: #C9C5DA; --texto-apagado: #AEB4D8;
+  --ouro: #E2B857; --ouro-claro: #F4D58A; --borda: #2A3366;
+  background: #0E1433;
+}
+.tema-serie .topo { border-bottom: 1px solid #2A3366; }
+.tema-serie .chapeu { color: var(--ouro); }
+.tema-serie .botao-ouro { background: var(--ouro); color: #0E1433; }
+.tema-serie .botao-ouro:hover { background: var(--ouro-claro); color: #0E1433; }
+.tema-serie .botao-contorno { border-color: #4A5596; color: var(--texto); }
+.tema-serie .botao-contorno:hover { background: none; border-color: var(--ouro); color: var(--ouro); }
+.tema-serie .secao-faixa { background: #0B1029; border-color: #2A3366; }
+.tema-serie .aviso { border-color: #2A3366; }
+
+/* Lista de jogos */
+.jogos { display: flex; flex-direction: column; gap: 18px; }
+.jogo { display: flex; background: #161D45; border: 1px solid #2A3366; border-radius: 14px; overflow: hidden; color: var(--texto); }
+a.jogo:hover { border-color: var(--ouro); color: var(--texto); }
+.jogo-cor { flex: 0 0 140px; display: flex; align-items: center; justify-content: center; font-family: var(--titulo); font-size: 96px; font-weight: 700; line-height: 1; color: #0E1433; }
+.jogo-p3 .jogo-cor { background: #2D7FF0; }
+.jogo-p4 .jogo-cor { background: #FFD43B; }
+.jogo-p5 .jogo-cor { background: #E5191C; color: #FFFFFF; }
+.jogo-texto { flex: 1; min-width: 0; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px; }
+.jogo .data { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--texto-apagado); }
+.jogo-nome { font-family: var(--titulo); font-size: 30px; line-height: 1.1; }
+.jogo-desc { color: var(--texto-suave); max-width: 720px; }
+.jogo .estado { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--ouro); }
+div.jogo { opacity: .85; }
+@media (max-width: 600px) {
+  .jogo { flex-direction: column; }
+  .jogo-cor { flex-basis: 80px; font-size: 64px; }
+}

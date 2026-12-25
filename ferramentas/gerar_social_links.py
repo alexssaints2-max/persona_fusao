@@ -215,7 +215,7 @@ def main():
                           '<span>As respostas rank a rank estão chegando aos poucos. Os personagens com o link "Ver as respostas rank a rank" já estão prontos.</span>')
     open(LISTA, 'w', encoding='utf-8').write(lista)
     # cartas da página inicial levam direto às respostas
-    ini_arq = os.path.join(SITE, 'index.html')
+    ini_arq = os.path.join(SITE, 'persona-4-golden', 'index.html')
     ini = open(ini_arq, encoding='utf-8').read()
     for p in TODOS:
         ini = ini.replace(f'href="/persona-4-golden/social-links/#{p["slug"]}"', f'href="/persona-4-golden/social-links/{p["slug"]}/"')
