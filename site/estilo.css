@@ -217,3 +217,4 @@ body, body.tema-p4 {
 .flip-dica { font-size: 13px; color: var(--texto-apagado); }
 @media (prefers-reduced-motion: reduce) { .flip-interno { transition: none; } }
 .tabela-caixa { background: #161D45; }
+.flip-verso::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px #FFD43B; pointer-events: none; }
