@@ -15,6 +15,8 @@ sys.path.insert(0, os.path.join(RAIZ, 'dados'))
 from p4g_social_links import PERSONAGENS as P1  # noqa: E402
 from p4g_social_links_2 import PERSONAGENS_2 as P2  # noqa: E402
 
+from p4g_especiais import ESPECIAIS  # noqa: E402
+
 PERSONAGENS = P1 + P2
 
 SITE = os.path.join(RAIZ, 'site')
@@ -138,18 +140,75 @@ def pagina(p, cab, rodape, todos):
     return c + corpo + rodape
 
 
+def pagina_especial(p, cab, rodape, todos):
+    c = re.sub(r'<title>.*?</title>', f'<title>{e(p["titulo"])} — Sala de Veludo</title>', cab)
+    c = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{e(p["desc"])}">', c)
+    c = re.sub(r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{e(p["nome"])}: Social Link">', c)
+    quem = '\n'.join(f'  <p>{e(x)}</p>' for x in p['quem'])
+    linhas = '\n'.join(f'      <tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a, b in p['info'])
+    cabt = ''.join(f'<th scope="col">{e(x)}</th>' for x in p['tabela_cab'])
+    tab = '\n'.join('      <tr>' + ''.join(f'<td>{e(x)}</td>' for x in r) + '</tr>' for r in p['tabela'])
+    outros = ' · '.join(f'<a href="/persona-4-golden/social-links/{o["slug"]}/">{e(o["nome"])}</a>' for o in todos if o['slug'] != p['slug'])
+    fontes = '\n'.join(f'    <li><a href="{u}" rel="nofollow noopener" target="_blank">{e(n)}</a></li>' for n, u in p['fontes'])
+    carta = carta_html(p['slug'], p['nome'], 160)
+    corpo = f'''<main class="conteudo artigo pagina-sl">
+  <p class="trilha"><a href="/persona-4-golden/social-links/">Social Links do Persona 4 Golden</a> › {e(p["nome"])}</p>
+  <div class="sl-topo">
+    {flip_html(p, carta)}
+    <div>
+      <p class="chapeu">{e(p["numero"])} · {e(p["arcana"])} ({e(p["arcana_en"])})</p>
+      <h1>{e(p["nome"])}: Social Link</h1>
+      <p class="lead">{e(p["lead"])}</p>
+    </div>
+  </div>
+  <h2>Quem é</h2>
+{quem}
+  <div class="tabela-caixa">
+  <table>
+    <tbody>
+{linhas}
+    </tbody>
+  </table>
+  </div>
+  <div class="aviso"><span class="selo">{e(p.get("selo", "Atenção"))}</span><span>{e(p["alerta"])}</span></div>
+  <h2>{e(p["tabela_titulo"])}</h2>
+  <div class="tabela-caixa">
+  <table class="tabela-ranks">
+    <thead><tr>{cabt}</tr></thead>
+    <tbody>
+{tab}
+    </tbody>
+  </table>
+  </div>
+  <p class="dica"><strong>Dica:</strong> {e(p["dica"])}</p>
+  <h2>Outros Social Links</h2>
+  <p class="outros">{outros}</p>
+  <h2>Fontes</h2>
+  <ul class="fontes">
+{fontes}
+  </ul>
+</main>
+<script src="/carta.js" defer></script>
+'''
+    return c + corpo + rodape
+
+
 def main():
     lista = open(LISTA, encoding='utf-8').read()
     cab = lista[:lista.index('<main')]
     rodape = lista[lista.index('<footer'):]
-    for p in PERSONAGENS:
+    for x in ESPECIAIS:
+        x['especial'] = True
+    TODOS = PERSONAGENS + ESPECIAIS
+    for p in TODOS:
         pasta = os.path.join(SITE, 'persona-4-golden', 'social-links', p['slug'])
         os.makedirs(pasta, exist_ok=True)
         with open(os.path.join(pasta, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(pagina(p, cab, rodape, PERSONAGENS))
+            f.write(pagina_especial(p, cab, rodape, TODOS) if p.get('especial') else pagina(p, cab, rodape, TODOS))
         # liga a página na lista
         padrao = re.compile(r'(<article class="sl" id="' + re.escape(p['slug']) + r'">.*?<p class="sl-como">.*?</p>)(\s*<p class="sl-link">.*?</p>)?', re.S)
-        link = f'\n        <p class="sl-link"><a href="/persona-4-golden/social-links/{p["slug"]}/">Ver as respostas rank a rank</a></p>'
+        texto = 'Ver a página do personagem' if p.get('especial') else 'Ver as respostas rank a rank'
+        link = f'\n        <p class="sl-link"><a href="/persona-4-golden/social-links/{p["slug"]}/">{texto}</a></p>'
         lista, n = padrao.subn(lambda m: m.group(1) + link, lista)
         assert n == 1, p['slug']
     lista = lista.replace('<span>As melhores respostas de cada rank, personagem por personagem, entram nesta página.</span>',
@@ -158,18 +217,18 @@ def main():
     # cartas da página inicial levam direto às respostas
     ini_arq = os.path.join(SITE, 'index.html')
     ini = open(ini_arq, encoding='utf-8').read()
-    for p in PERSONAGENS:
+    for p in TODOS:
         ini = ini.replace(f'href="/persona-4-golden/social-links/#{p["slug"]}"', f'href="/persona-4-golden/social-links/{p["slug"]}/"')
     open(ini_arq, 'w', encoding='utf-8').write(ini)
     # sitemap
     sm_arq = os.path.join(SITE, 'sitemap.xml')
     sm = open(sm_arq, encoding='utf-8').read()
-    for p in PERSONAGENS:
+    for p in TODOS:
         url = f'https://saladeveludo.com.br/persona-4-golden/social-links/{p["slug"]}/'
         if url not in sm:
             sm = sm.replace('</urlset>', f'  <url><loc>{url}</loc><lastmod>{HOJE}</lastmod></url>\n</urlset>')
     open(sm_arq, 'w', encoding='utf-8').write(sm)
-    print('Páginas geradas:', ', '.join(p['slug'] for p in PERSONAGENS))
+    print('Páginas geradas:', ', '.join(p['slug'] for p in TODOS))
 
 
 if __name__ == '__main__':
