@@ -40,6 +40,22 @@ def carta_html(slug, nome, largura):
             f'/img/cartas/{slug}-480.webp 480w" sizes="{largura}px" alt="{e(alt)}" width="{largura}" loading="lazy">')
 
 
+def flip_html(p, carta):
+    if not carta:
+        return ''
+    retrato = os.path.join(SITE, 'img', 'retratos', f'{p["slug"]}.webp')
+    if os.path.exists(retrato):
+        verso = f'<img src="/img/retratos/{p["slug"]}.webp" alt="{e(p["nome"])}" loading="lazy">'
+        classe = ' tem-retrato'
+    else:
+        verso = f'<span class="flip-nome">{e(p["nome"])}</span><span class="flip-arcana">{e(p["arcana"])}</span>'
+        classe = ''
+    return (f'<div class="sl-topo-carta"><button class="flip{classe}" type="button" aria-pressed="false" '
+            f'aria-label="Virar a carta e ver {e(p["nome"])}"><span class="flip-interno">'
+            f'<span class="flip-face flip-frente">{carta}</span><span class="flip-face flip-verso">{verso}</span>'
+            f'</span></button><span class="flip-dica">Toque na carta para virar</span></div>')
+
+
 def momento_html(mo):
     if mo['fala'] in SEM_FALA:
         return f'      <li class="momento nota">{e(mo["obs"] or "Qualquer resposta serve.")}</li>'
@@ -93,7 +109,7 @@ def pagina(p, cab, rodape, todos):
     corpo = f'''<main class="conteudo artigo pagina-sl">
   <p class="trilha"><a href="/persona-4-golden/social-links/">Social Links do Persona 4 Golden</a> › {e(p["nome"])}</p>
   <div class="sl-topo">
-    {f'<div class="sl-topo-carta">{carta}</div>' if carta else ''}
+    {flip_html(p, carta)}
     <div>
       <p class="chapeu">{e(p["numero"])} · {e(p["arcana"])} ({e(p["arcana_en"])})</p>
       <h1>{e(p["nome"])}: respostas do Social Link</h1>
@@ -117,6 +133,7 @@ def pagina(p, cab, rodape, todos):
 {fontes}
   </ul>
 </main>
+<script src="/carta.js" defer></script>
 '''
     return c + corpo + rodape
 

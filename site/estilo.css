@@ -180,3 +180,40 @@ a.carta:hover { border-color: var(--ouro-claro); color: var(--texto); }
 .rota { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--borda); }
 .rank h3 { font-family: var(--titulo); font-size: 26px; margin: 32px 0 12px; }
 .rotas-indice { margin-top: 24px; }
+
+/* Layout amarelo: fundo amarelo, cabeçalho, rodapé e quadros em azul */
+body, body.tema-p4 {
+  --texto: #141A3A; --texto-suave: #2E3560; --texto-apagado: #4A507A;
+  --ouro: #0E1433; --ouro-claro: #2B3A8F; --borda: #D9AE10;
+  background: #FFD43B; color: var(--texto);
+}
+.topo, .rodape, .ferramenta, .carta, .sl, .momento, .aviso, .dica, .tabela-caixa, .video-quadro {
+  --texto: #F4EEDF; --texto-suave: #C9C5DA; --texto-apagado: #AEB4D8;
+  --ouro: #FFD43B; --ouro-claro: #FFE47A; --borda: #2A3366;
+  color: var(--texto);
+}
+.sl, .momento, .tabela-caixa, .ferramenta, .aviso, .dica { border-color: #0E1433; }
+.tema-p4 .topo, .topo { border-top: 0; border-bottom: 4px solid #0E1433; }
+.secao-faixa { background: #F5C518; border-color: #D9AE10; }
+.artigo p, .lista { color: var(--texto); }
+.artigo p a, .lista a, .fontes a, .outros a, .trilha a { text-decoration: underline; text-underline-offset: 2px; }
+.botao-ouro { background: #0E1433; color: #FFD43B; }
+.botao-ouro:hover { background: #1F2A66; color: #FFE47A; }
+.botao-contorno { border-color: #0E1433; color: #0E1433; }
+.botao-contorno:hover { background: #0E1433; color: #FFD43B; }
+.chapeu { color: #0E1433; }
+
+/* Carta que vira na página do personagem */
+.sl-topo-carta { flex: 0 0 160px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.flip { padding: 0; border: 0; background: none; cursor: pointer; perspective: 1000px; width: 160px; display: block; border-radius: 10px; }
+.flip:focus-visible { outline: 3px solid #0E1433; outline-offset: 4px; }
+.flip-interno { display: grid; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.4, .2, .2, 1); }
+.flip.virada .flip-interno { transform: rotateY(180deg); }
+.flip-face { grid-area: 1 / 1; position: relative; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; overflow: hidden; }
+.flip-verso { transform: rotateY(180deg); background: #0E1433; border: 3px solid #0E1433; box-shadow: inset 0 0 0 2px #FFD43B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; }
+.sl-topo-carta .flip-verso img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0; }
+.flip-nome { font-family: var(--titulo); font-size: 24px; line-height: 1.1; color: #F4EEDF; }
+.flip-arcana { font-size: 13px; color: #FFD43B; }
+.flip-dica { font-size: 13px; color: var(--texto-apagado); }
+@media (prefers-reduced-motion: reduce) { .flip-interno { transition: none; } }
+.tabela-caixa { background: #161D45; }
