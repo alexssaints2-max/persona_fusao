@@ -11,7 +11,7 @@ ImageDraw.Draw(glow).ellipse((-60, 40, W + 60, H - 20), fill=150)
 glow = glow.filter(ImageFilter.GaussianBlur(60))
 bg = Image.composite(Image.new('RGB', (W, H), (43, 58, 143)), bg, glow)
 # retratos altos ocupam a largura e perdem um pouco do corpo, para o rosto ficar do mesmo tamanho
-s = max(H * 0.78 / im.height, W * 0.95 / im.width)
+s = min(max(H * 0.78 / im.height, W * 0.80 / im.width), 1.3)
 w, h = round(im.width * s), round(im.height * s)
 p = im.resize((w, h), Image.LANCZOS)
 topo = round(H * 0.22)
