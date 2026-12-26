@@ -11,7 +11,7 @@ ATRIBUTOS = [
        pede=[('Makoto', 'makoto', 'nível 3 para começar'), ('Hifumi', 'hifumi', 'nível 5 para o rank 8')],
        como=['<strong>Estudar</strong> na biblioteca da escola, no restaurante (diner) da Central Street de Shibuya ou no café LeBlanc. Em dias de chuva, o diner e o LeBlanc rendem mais. Estudar perto das provas também rende mais.',
              '<strong>Responder certo nas aulas.</strong> Veja as <a href="/persona-5-royal/aulas-e-provas/">respostas das aulas e provas</a>.',
-             '<strong>Palavras cruzadas</strong> em casa, à noite.',
+             '<strong>Palavras cruzadas</strong> no LeBlanc, à noite, sem gastar a noite. Veja as <a href="/persona-5-royal/palavras-cruzadas/">38 respostas</a>.',
              '<strong>Livros</strong> de estudo, lidos no trem ou em casa.',
              f'<strong>Encontros com a <a href="{C}hifumi/">Hifumi</a></strong>, que às vezes aumentam o Knowledge.']),
   dict(slug='guts', nome='Guts', pt='Coragem', serve='Encarar pessoas e situações assustadoras. Trava vários Confidants no começo.',
