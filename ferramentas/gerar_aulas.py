@@ -36,6 +36,13 @@ JOGOS = {
                 lead='Todas as perguntas da escola, na ordem do calendário, de abril a janeiro. As respostas aparecem em inglês, como no jogo, com a tradução embaixo. Quando a pergunta tem várias partes, as respostas aparecem em ordem, separadas por →.',
                 dica='acertar na aula aumenta o seu Knowledge (Conhecimento). Quando a Ann pede ajuda, acertar também aumenta o Charm e o Confidant dela. Para ficar em primeiro lugar nas provas, você precisa acertar todas as perguntas e estar com o Knowledge no máximo.',
                 desc='Todas as respostas das perguntas de aula e das provas do Persona 5 Royal, dia a dia, de abril a janeiro, com tradução em português.'),
+    'p3r': dict(modulo='p3r_aulas', pasta='persona-3-reload', nome='Persona 3 Reload', tema='tema-p3',
+                fontes=[('RPG Site', 'https://www.rpgsite.net/guide/15319-persona-3-reload-school-answers-all-exam-test-solutions'),
+                        ('Destructoid', 'https://www.destructoid.com/all-persona-3-reload-class-and-exam-answers/')],
+                aviso='Estas respostas são do Persona 3 Reload. O Persona 3 original, o FES e o Portable têm perguntas diferentes.',
+                lead='Todas as perguntas da escola, na ordem do calendário, de abril a janeiro. As respostas aparecem em inglês, como no jogo, com a tradução embaixo.',
+                dica='acertar na aula aumenta o seu Academics (Estudos). Para ficar em primeiro lugar nas provas, além de acertar tudo, você precisa estar com o Academics alto. Ir bem nas provas também rende presentes da Mitsuru. Em agosto, nas férias, não tem aula.',
+                desc='Todas as respostas das perguntas de aula e das provas do Persona 3 Reload, dia a dia, de abril a janeiro, com tradução em português.'),
 }
 
 
@@ -50,7 +57,7 @@ def main():
     cab = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{j["desc"]}">', cab)
     cab = re.sub(r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{j["nome"]}: respostas das aulas e provas">', cab)
     if j['pasta'] != 'persona-4-golden':
-        cab = cab.replace('<body class="tema-p4">', '<body class="tema-p5">')
+        cab = cab.replace('<body class="tema-p4">', f'<body class="{j.get("tema", "tema-p5")}">')
     indice = ' · '.join(f'<a href="#{slug}">{e(nome)}</a>' for slug, nome, _ in MESES)
     partes = []
     for slug, nome, itens in MESES:

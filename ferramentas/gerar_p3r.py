@@ -52,7 +52,7 @@ def main():
     <div class="destaque-texto">
       <p class="chapeu">Persona 3 Reload</p>
       <h1>Persona 3 Reload em português</h1>
-      <p class="sub">Calculadora de fusão, todos os Social Links e, em breve, as respostas das aulas e provas e de cada rank. Tudo em português.</p>
+      <p class="sub">Calculadora de fusão, todos os Social Links e as respostas das aulas e provas. Em breve, as respostas de cada rank. Tudo em português.</p>
       <div class="botoes">
         <a class="botao botao-ouro" href="/persona-3-reload/social-links/">Ver os Social Links</a>
         <a class="botao botao-contorno" href="/calculadora/pt-br/p3r/personas">Calculadora de fusão</a>
@@ -79,12 +79,12 @@ def main():
         <span class="desc">Descubra como criar qualquer Persona do Reload, com fusões especiais e habilidades.</span>
         <span class="estado">Disponível</span>
       </a>
-      <div class="ferramenta">
+      <a class="ferramenta" href="/persona-3-reload/aulas-e-provas/">
         <span class="num">III</span>
         <strong>Aulas e provas</strong>
         <span class="desc">Todas as respostas, organizadas pela data do calendário do jogo.</span>
-        <span class="estado breve">Em breve</span>
-      </div>
+        <span class="estado">Disponível</span>
+      </a>
       <div class="ferramenta">
         <span class="num">IV</span>
         <strong>Atributos sociais</strong>
