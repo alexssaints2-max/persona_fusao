@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>Calculadora de fusão Persona 4 Golden (fusion calculator) — Sala de Veludo</title>
-  <meta content="Calculadora de fusão de Persona 4 Golden em português: como fazer cada Persona, fusões especiais, habilidades e tabela de fusão." name="description">
+  <title>Calculadora de fusão Persona 4 Golden e Persona 5 Royal (fusion calculator) — Sala de Veludo</title>
+  <meta content="Calculadora de fusão de Persona 4 Golden e Persona 5 Royal em português: como fazer cada Persona, fusões especiais, habilidades e tabela de fusão." name="description">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -35,5 +35,53 @@
       <li><a href="https://github.com/aqiu384/megaten-fusion-tool/issues">Report an issue</a> for version commit <code>$COMMIT_HASH</code></li>
     </ol>
   </div>
+  <script type="text/javascript">
+    // Sala de Veludo: termina a tradução para o português na versão pt-br.
+    (function () {
+      if (location.pathname.indexOf('/pt-br/') === -1) return;
+      var T = {
+        'Lvl': 'Nv', 'Race': 'Arcana', 'Price': 'Preço', 'Name': 'Nome', 'Names': 'Nomes', 'Notes': 'Notas',
+        'Inherits': 'Herança', 'Inherit': 'Herdar', 'Drops': 'Itens', 'Unlock Conditions': 'Condições para liberar',
+        'Skills': 'Habilidades', 'QR Code': 'Código QR', 'QR Code Generator': 'Gerador de código QR',
+        'No fusions found!': 'Nenhuma fusão encontrada!', 'MinLvl': 'Nv mín.', 'MaxLvl': 'Nv máx.',
+        'Inheritable Skills': 'Habilidades herdáveis', 'Ingredient 1': 'Ingrediente 1', 'Ingredient 2': 'Ingrediente 2',
+        'Ingredient 3': 'Ingrediente 3', 'Hide All': 'Esconder tudo', 'Fission Previews': 'Prévia de fissões',
+        'Enemy': 'Inimigo', 'Enable All': 'Ativar tudo', 'Disable All': 'Desativar tudo', 'Appears': 'Aparece em',
+        'All Demons': 'Todos', 'Innate': 'Inata', 'Varies': 'Varia', 'Auto': 'Passiva'
+      };
+      var R = [
+        [/^Show (.+) Filter$/, 'Mostrar filtro de $1'],
+        [/^Show next (\d+) out of (\d+)$/, 'Mostrar mais $1 de $2']
+      ];
+      var ESCONDER = ['/ja/home', '/zh-cn/home', '/ko/home'];
+      function traduz(no) {
+        var s = no.nodeValue, t = s.trim();
+        if (!t) return;
+        var n = T[t];
+        if (!n) { for (var i = 0; i < R.length; i++) { if (R[i][0].test(t)) { n = t.replace(R[i][0], R[i][1]); break; } } }
+        if (n && n !== t) no.nodeValue = s.replace(t, n);
+      }
+      function passa(raiz) {
+        if (raiz.nodeType === 3) { traduz(raiz); return; }
+        if (raiz.nodeType !== 1) return;
+        var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), no;
+        while ((no = w.nextNode())) traduz(no);
+        raiz.querySelectorAll('input[placeholder="name, race, etc."]').forEach(function (i) { i.placeholder = 'nome, arcana etc.'; });
+        raiz.querySelectorAll('a[href]').forEach(function (a) {
+          var h = a.getAttribute('href') || '';
+          if (ESCONDER.some(function (x) { return h.slice(-x.length) === x; })) {
+            var th = a.closest('th'); if (th) th.style.display = 'none';
+          }
+        });
+      }
+      new MutationObserver(function (ms) {
+        ms.forEach(function (m) {
+          if (m.type === 'characterData') traduz(m.target);
+          m.addedNodes.forEach(passa);
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+      document.addEventListener('DOMContentLoaded', function () { passa(document.body); });
+    })();
+  </script>
 </body>
 </html>

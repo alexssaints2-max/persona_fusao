@@ -44,14 +44,14 @@ def main():
         cartas_html.append(f'      <a class="carta" href="/persona-5-royal/confidants/#{p["slug"]}">{arte}'
                            f'<span class="nome">{e(p["nome"])}</span><span class="arcana">{e(p["arcana"])}</span></a>')
     mundo = carta('image10.png', 'mundo')
-    hub = com('Persona 5 Royal em português: Confidants, aulas e provas (P5R) — Sala de Veludo',
-              'Persona 5 Royal em português: todos os Confidants, como começar cada um e o que eles dão, e as respostas das aulas e provas.',
+    hub = com('Persona 5 Royal em português: calculadora de fusão, Confidants, aulas e provas (P5R) — Sala de Veludo',
+              'Persona 5 Royal em português: calculadora de fusão, todos os Confidants, como começar cada um e o que eles dão, e as respostas das aulas e provas.',
               'Persona 5 Royal em português') + f'''<main>
   <section class="conteudo destaque">
     <div class="destaque-texto">
       <p class="chapeu">Persona 5 Royal</p>
       <h1>Persona 5 Royal em português</h1>
-      <p class="sub">Todos os Confidants, como começar cada um e o que eles dão, e as respostas das aulas e provas. Tudo em português e sem spoilers do terceiro semestre.</p>
+      <p class="sub">Calculadora de fusão, todos os Confidants e as respostas das aulas e provas. Tudo em português e sem spoilers do terceiro semestre.</p>
       <div class="botoes">
         <a class="botao botao-ouro" href="/persona-5-royal/confidants/">Ver os Confidants</a>
         <a class="botao botao-contorno" href="/persona-5-royal/aulas-e-provas/">Aulas e provas</a>
@@ -78,12 +78,12 @@ def main():
         <span class="desc">Todas as respostas, organizadas pela data do calendário do jogo.</span>
         <span class="estado">Disponível</span>
       </a>
-      <div class="ferramenta">
+      <a class="ferramenta" href="/calculadora/pt-br/p5r/personas">
         <span class="num">III</span>
         <strong>Calculadora de fusão</strong>
-        <span class="desc">Descubra como criar qualquer Persona do Royal.</span>
-        <span class="estado breve">Em breve</span>
-      </div>
+        <span class="desc">Descubra como criar qualquer Persona do Royal, com fusões especiais e habilidades.</span>
+        <span class="estado">Disponível</span>
+      </a>
     </div>
   </section>
 
