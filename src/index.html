@@ -47,11 +47,15 @@
         'Inheritable Skills': 'Habilidades herdáveis', 'Ingredient 1': 'Ingrediente 1', 'Ingredient 2': 'Ingrediente 2',
         'Ingredient 3': 'Ingrediente 3', 'Hide All': 'Esconder tudo', 'Fission Previews': 'Prévia de fissões',
         'Enemy': 'Inimigo', 'Enable All': 'Ativar tudo', 'Disable All': 'Desativar tudo', 'Appears': 'Aparece em',
-        'All Demons': 'Todos', 'Innate': 'Inata', 'Varies': 'Varia', 'Auto': 'Passiva'
+        'All Demons': 'Todos', 'Innate': 'Inata', 'Varies': 'Varia', 'Auto': 'Passiva',
+        'Learned Skills': 'Habilidades aprendidas', 'Story Progression': 'Progresso na história',
+        'Maxed Confidant': 'Confidant no máximo', 'Maxed Social Link': 'Social Link no máximo',
+        'Downloadable Content': 'Conteúdo para download (DLC)', 'Game List (EN)': 'Versão em inglês'
       };
       var R = [
         [/^Show (.+) Filter$/, 'Mostrar filtro de $1'],
-        [/^Show next (\d+) out of (\d+)$/, 'Mostrar mais $1 de $2']
+        [/^Show next (\d+) out of (\d+)$/, 'Mostrar mais $1 de $2'],
+        [/^Lvl (\d+)$/, 'Nv $1']
       ];
       var ESCONDER = ['/ja/home', '/zh-cn/home', '/ko/home'];
       function traduz(no) {
