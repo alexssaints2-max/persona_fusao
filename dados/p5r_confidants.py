@@ -8,7 +8,7 @@ def c(slug, nome, arcana, arcana_en, numero, carta, grupo, desc, inicio, benefic
 GRUPOS = ['Ladrões Fantasmas', 'Velvet Room', 'Escola Shujin', 'Pela cidade']
 
 CONFIDANTS = [
-    c('igor', 'Igor', 'O Louco', 'Fool', '0', None, 'Velvet Room', 'O dono da Velvet Room.',
+    c('igor', 'Igor', 'O Louco', 'Fool', '0', 'fool.png', 'Velvet Room', 'O dono da Velvet Room.',
       'Avança sozinho com a história.', 'Mais espaço para Personas e negociações melhores com as Shadows.'),
     c('morgana', 'Morgana', 'O Mago', 'Magician', 'I', 'image17.png', 'Ladrões Fantasmas', 'O gato misterioso que guia os Ladrões Fantasmas.',
       'Em 11 de abril, com a história.', 'Permite criar mais ferramentas de infiltração.'),
@@ -27,7 +27,7 @@ CONFIDANTS = [
       alerta='Chegue ao rank 8 até 18 de novembro.'),
     c('futaba', 'Futaba Sakura', 'O Eremita', 'Hermit', 'IX', 'image2.png', 'Ladrões Fantasmas', 'Gênio da informática que quase nunca sai de casa.',
       'A partir de 31 de agosto, em frente ao café LeBlanc.', 'Apoio em batalha: chance de curar, fortalecer e proteger o grupo.', romance=True),
-    c('kasumi', 'Kasumi Yoshizawa', 'A Fé', 'Faith', '—', None, 'Escola Shujin', 'Aluna nova da Shujin e ginasta de destaque. Só existe no Royal.',
+    c('kasumi', 'Kasumi Yoshizawa', 'A Fé', 'Faith', '—', 'faith.png', 'Escola Shujin', 'Aluna nova da Shujin e ginasta de destaque. Só existe no Royal.',
       'Com a história, conversando com ela.', 'Aumenta o HP do protagonista e melhora as emboscadas.', romance=True,
       alerta='Este Confidant vai só até o rank 5, e você precisa chegar lá até 18 de dezembro.'),
     c('maruki', 'Takuto Maruki', 'O Conselheiro', 'Councillor', '—', 'councillor.png', 'Escola Shujin', 'O novo conselheiro da escola. Só existe no Royal.',
@@ -35,7 +35,7 @@ CONFIDANTS = [
       alerta='Chegue ao rank 9 até 18 de novembro.'),
     c('kawakami', 'Sadayo Kawakami', 'A Temperança', 'Temperance', 'XIV', 'image9.png', 'Escola Shujin', 'A sua professora.',
       'A partir de 24 de maio, com uma ligação feita do café LeBlanc.', 'Faz tarefas por você e economiza tempo.', romance=True),
-    c('mishima', 'Yuuki Mishima', 'A Lua', 'Moon', 'XVIII', None, 'Escola Shujin', 'Colega de classe que cuida do site dos fãs dos Ladrões Fantasmas.',
+    c('mishima', 'Yuuki Mishima', 'A Lua', 'Moon', 'XVIII', 'moon.png', 'Escola Shujin', 'Colega de classe que cuida do site dos fãs dos Ladrões Fantasmas.',
       'Em maio, com a história.', 'Mais experiência, inclusive para quem fica na reserva.'),
     c('sojiro', 'Sojiro Sakura', 'O Hierofante', 'Hierophant', 'V', 'hierophant.png', 'Pela cidade', 'O dono do café LeBlanc, onde você mora.',
       'A partir de 20 de abril, no café LeBlanc.', 'Ensina café e curry que recuperam SP.',
