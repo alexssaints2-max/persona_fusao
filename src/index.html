@@ -50,12 +50,12 @@
         'All Demons': 'Todos', 'Innate': 'Inata', 'Varies': 'Varia', 'Auto': 'Passiva',
         'Learned Skills': 'Habilidades aprendidas', 'Story Progression': 'Progresso na história',
         'Maxed Confidant': 'Confidant no máximo', 'Maxed Social Link': 'Social Link no máximo',
-        'Downloadable Content': 'Conteúdo para download (DLC)', 'Game List (EN)': 'Versão em inglês'
+        'Downloadable Content': 'Conteúdo para download (DLC)', 'Game List (EN)': 'Versão em inglês', 'yes': 'sim'
       };
       var R = [
         [/^Show (.+) Filter$/, 'Mostrar filtro de $1'],
         [/^Show next (\d+) out of (\d+)$/, 'Mostrar mais $1 de $2'],
-        [/^Lvl (\d+)$/, 'Nv $1']
+        [/^Lvl (\d+)(.*)$/, 'Nv $1$2']
       ];
       var ESCONDER = ['/ja/home', '/zh-cn/home', '/ko/home'];
       function traduz(no) {
