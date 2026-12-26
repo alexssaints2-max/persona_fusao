@@ -332,3 +332,12 @@ body.tema-p3 {
 .tema-p3 .sl-carta { border-color: #6FC3FF; }
 .tema-p3 .flip-verso::after { box-shadow: inset 0 0 0 2px #6FC3FF; }
 .tema-p3 .momento.requisito { border-left-color: #6FC3FF; }
+
+/* Página inicial: textos sobre a série */
+.grade-texto .ferramenta { cursor: default; }
+.grade-texto .ferramenta .desc { font-size: 0.95rem; line-height: 1.6; }
+#por-tras-do-nome h3 { margin-top: 2.5rem; }
+.linha-tempo li { margin-bottom: 0.5rem; }
+.grade-texto { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+@media (min-width: 900px) { .grade-texto { grid-template-columns: repeat(3, 1fr); } }
+.grade-texto .ferramenta .desc strong { font-size: inherit; display: inline; }
