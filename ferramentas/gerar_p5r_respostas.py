@@ -90,7 +90,7 @@ def main():
     </tbody>
   </table>
   </div>
-{alerta}  <p class="dica"><strong>Dica:</strong> leve uma Persona da arcana {e(p["arcana"])} ({e(p["arcana_en"])}) nos encontros. Os pontos desta página contam com isso. As ligações só existem no Royal e acontecem à noite, depois de alguns encontros.</p>
+{alerta}  <p class="dica"><strong>Dica:</strong> leve uma Persona da arcana {e(p["arcana"])} ({e(p["arcana_en"])}) nos encontros. Os pontos desta página contam com isso. As ligações só existem no Royal e acontecem à noite, depois de alguns encontros. Em muitos encontros aparecem outras perguntas além das listadas aqui: nelas, qualquer resposta serve, porque não mudam os pontos.</p>
 {ranks}
   <h2>Outros Confidants com respostas</h2>
   <p class="outros">{outros or 'Em breve.'}</p>
