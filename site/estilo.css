@@ -303,3 +303,10 @@ body.tema-p5 {
 .flip-numero { display: flex; align-items: center; justify-content: center; width: 96px; height: 160px; border: 1.5px dashed #FF5A5F; border-radius: 8px; background: #1C1C1C; font-family: var(--titulo); font-size: 26px; color: #FF5A5F; }
 .tema-p5 .flip-verso::after { box-shadow: inset 0 0 0 2px #FF5A5F; }
 .tema-p5 .flip-verso { background: #141414; border-color: #000; }
+
+/* Requisitos e spoilers nas respostas */
+.momento.requisito { border-left: 4px solid #FFD43B; font-weight: 600; }
+.tema-p5 .momento.requisito { border-left-color: #FF5A5F; }
+details.spoiler { margin: 28px 0; padding: 14px 18px; border: 2px dashed currentColor; border-radius: 12px; }
+details.spoiler summary { cursor: pointer; font-weight: 700; }
+details.spoiler[open] summary { margin-bottom: 10px; }

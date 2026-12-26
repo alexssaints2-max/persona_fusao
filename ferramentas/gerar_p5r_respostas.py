@@ -10,11 +10,13 @@ SITE = os.path.join(RAIZ, 'site')
 BASE = os.path.join(SITE, 'persona-5-royal', 'confidants')
 FONTES = [('RPG Site', 'https://www.rpgsite.net/feature/5479-persona-5-social-stats-guide-how-to-raise-knowledge-guts-proficiency-kindness-and-charm'),
           ('ClutchPoints', 'https://clutchpoints.com/gaming/ryuji-sakamoto-confidant-guide')]
+# Atenção: rode gerar_p5r.py antes deste script.
 
 
 def momento(m):
     if m.get('livre'):
-        return f'      <li class="momento nota">{e(m["situacao"])}</li>'
+        cls = 'momento nota requisito' if m.get('req') else 'momento nota'
+        return f'      <li class="{cls}">{e(m["situacao"])}</li>'
     out = ['      <li class="momento">']
     if m['lig']:
         out.append('        <p class="aula-data">Ligação (só no Royal)</p>')
@@ -52,8 +54,14 @@ def main():
             info.append(('Romance', d['romance']))
         linhas = '\n'.join(f'      <tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a, b in info)
         alerta = f'  <div class="aviso"><span class="selo">Atenção</span><span>{e(d["alerta"])}</span></div>\n' if d.get('alerta') else ''
-        ranks = '\n'.join(f'  <section class="rank">\n    <h2>Rank {e(n)}</h2>\n    <ul class="momentos">\n' + '\n'.join(momento(m) for m in ms) + '\n    </ul>\n  </section>'
-                          for n, ms in d['ranks'])
+        partes, spoiler = [], []
+        for item in d['ranks']:
+            n, ms = item[0], item[1]
+            bloco = f'  <section class="rank">\n    <h2>Rank {e(n)}</h2>\n    <ul class="momentos">\n' + '\n'.join(momento(m) for m in ms) + '\n    </ul>\n  </section>'
+            (spoiler if len(item) > 2 else partes).append(bloco)
+        if spoiler:
+            partes.append('  <details class="spoiler">\n    <summary>Mostrar os ranks do terceiro semestre (contém spoilers)</summary>\n' + '\n'.join(spoiler) + '\n  </details>')
+        ranks = '\n'.join(partes)
         frente = f'<img src="/img/cartas-p5r/{p["slug"]}.webp" alt="Carta {e(p["arcana_en"])} do Persona 5 Royal" width="160" loading="lazy">'
         verso = f'<img src="/img/retratos-p5r/{p["slug"]}.webp" alt="{e(p["nome"])}" loading="lazy">'
         flip = (f'<div class="sl-topo-carta"><button class="flip tem-retrato" type="button" aria-pressed="false" aria-label="Virar a carta e ver {e(p["nome"])}">'

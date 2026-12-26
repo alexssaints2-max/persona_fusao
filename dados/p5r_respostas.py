@@ -14,6 +14,9 @@ def livre(situacao='Nenhuma resposta muda os pontos neste rank.'):
 
 LIG = 'Ligação (só no Royal): '
 
+def req(texto):
+    return dict(situacao='Requisito: ' + texto, resp=None, resp_pt=None, pts=None, alt=None, escolha=None, livre=True, req=True)
+
 RESPOSTAS = {
 'ryuji': dict(
   dias='Todos os dias, de dia. Em dias de chuva, também à noite.',
@@ -81,6 +84,7 @@ RESPOSTAS = {
   ranks=[
     ('1', [livre('O rank 1 vem com a história. Nenhuma resposta muda os pontos.')]),
     ('1 → 2', [
+      req('Kindness (Bondade) nível 2, e só depois de 6 de maio.'),
       r('So, I apologized as well.', 'Então, eu também pedi desculpas.', 'Are you feeling better now?', 'Está se sentindo melhor agora?', 3, '"She\'s so strong." (ela é muito forte) também dá +3.'),
       r("…But in the end, maybe I just didn't believe in her ability.", '…Mas, no fim, talvez eu só não acreditasse na capacidade dela.', 'You might be right.', 'Talvez você tenha razão.', 3),
       r('…Thanks.', '…Obrigada.', "I couldn't just ignore you.", 'Eu não podia simplesmente te ignorar.', 3),
@@ -164,6 +168,7 @@ RESPOSTAS = {
       r('The more I think about it… the further I seem to be…', 'Quanto mais penso nisso… mais longe eu pareço estar…', "There's still hope.", 'Ainda há esperança.', 2, lig=True),
     ]),
     ('5 → 6', [
+      req('Proficiency (Proficiência) nível 4.'),
       r('Hm, this place has not changed in the slightest…', 'Hum, este lugar não mudou nada…', 'It feels nostalgic.', 'Dá uma nostalgia.', 2),
       r('…Why do you think Madarame decided to take me in?', '…Por que você acha que o Madarame decidiu me acolher?', 'Maybe he was sympathetic.', 'Talvez ele tivesse compaixão.', 3, '"I couldn\'t possibly tell you." (não tenho como saber) também dá +3.'),
       r('By the way, that gentleman… Kawanabe, was it?…', 'Aliás, aquele senhor… Kawanabe, era isso?…', 'He had a certain dignity.', 'Ele tinha uma certa dignidade.', 2, lig=True),
@@ -215,6 +220,7 @@ RESPOSTAS = {
       r("But if it turns out he really is toying with Eiko… what should we do…?", 'Mas se ele estiver mesmo brincando com a Eiko… o que a gente faz…?', 'Try to reach out to her.', 'Tenta falar com ela.', 3, lig=True),
     ]),
     ('5 → 6', [
+      req('Charm (Charme) no nível máximo (5).'),
       r("(Tsukasa) Are you seriously datin'?", '(Tsukasa) Vocês tão namorando mesmo?', 'Love comes in many forms.', 'O amor tem muitas formas.', 3),
       r("He uses these weird symbols—I have no idea what he's saying. I want to ignore him, but I shouldn't for Eiko's sake…", 'Ele usa uns símbolos estranhos, não faço ideia do que ele quer dizer. Queria ignorar, mas não devo, pela Eiko…', "Tell him you're on a date.", 'Diz que você está num encontro.', 2, lig=True),
     ]),
@@ -230,6 +236,7 @@ RESPOSTAS = {
       r("She needs to realize that. You're going to help, right?", 'Ela precisa perceber isso. Você vai ajudar, né?', 'Absolutely.', 'Com certeza.', 3),
     ]),
     ('8 → 9', [
+      req('converse duas vezes com o homem irritado perto da livraria de Shinjuku e pergunte pelo Tsukasa.'),
       r('(Tsukasa) I dare you!', '(Tsukasa) Duvido!', 'Get away from her!', 'Fica longe dela!', 3, '"Your fight\'s with me." e "I\'m calling the cops." também dão +3.'),
       r('People noticed what happened…', 'As pessoas perceberam o que aconteceu…', 'We should get out of here.', 'A gente devia sair daqui.', 2),
       r("I can't believe I actually hit one of my friends…", 'Não acredito que bati numa amiga…', 'That was the right move.', 'Você fez a coisa certa.', 2),
@@ -241,5 +248,303 @@ RESPOSTAS = {
     ('9 → 10', [
       r('Instead, I want to head an organization that will destroy the lawless and help rescue victims.', 'Na verdade, quero chefiar uma organização que acabe com os criminosos e ajude a resgatar as vítimas.', 'What an admirable goal.', 'Que objetivo admirável.', 3, '"Your father would be proud." (seu pai teria orgulho) também dá +3.'),
     ]),
+  ]),
+'futaba': dict(
+  dias='Quarta, quinta, sábado e domingo, de dia. Não aparece em dias de chuva.',
+  local='Sentada na frente do café LeBlanc, perto da porta.',
+  inicio='Começa em 31 de agosto, à noite, com a história.',
+  recompensa='No rank 10, libera a fusão de Ongyo-Ki, a habilidade Final Guard e a segunda evolução da Persona da Futaba: Necronomicon vira Prometheus.',
+  alerta='O rank 2 exige Kindness (Bondade) nível 4 e só acontece depois de 2 de setembro. O rank 8 exige completar o pedido do Mementos "Daughter\'s Just a Meal Ticket", que aparece no fim do rank 7.',
+  romance='O romance é decidido no rank 9.',
+  ranks=[
+    ('1', [livre('O rank 1 vem com a história. Nenhuma resposta muda os pontos.')]),
+    ('1 → 2', [
+      req('Kindness (Bondade) nível 4, e só depois de 2 de setembro.'),
+      r("But online classes are better for studying! I wouldn't even have to leave the house.", 'Mas aula on-line é melhor para estudar! Eu nem precisaria sair de casa.', "That's a great idea.", 'Ótima ideia.', 2),
+      r("…Do you think I'll be able to?", '…Você acha que eu vou conseguir?', 'If we work together.', 'Se a gente fizer junto.', 3),
+      r("Do you think it'd make Sojiro happy?", 'Você acha que isso deixaria o Sojiro feliz?', 'I bet it will.', 'Aposto que sim.', 2),
+    ]),
+    ('2 → 3', [
+      r('I… I, I, I…', 'Eu… eu, eu, eu…', 'I was about to come find you.', 'Eu ia te procurar agora mesmo.', 3),
+      r("But then I thought about you while I was wandering around the store, and bam!", 'Aí eu pensei em você enquanto andava pela loja, e pá!', 'Good to see you again.', 'Que bom te ver de novo.', 3),
+      r("But at this pace, I'll clear it in no time…! Right?", 'Mas nesse ritmo, eu zero isso rapidinho…! Né?', "We'll both do our best.", 'A gente vai dar o nosso melhor.', 2),
+    ]),
+    ('3 → 4', [
+      r('Can I use a Goho-M instead…?', 'Posso usar um Goho-M no lugar…?', "Let's do this together.", 'Vamos fazer isso juntos.', 3),
+      r("I guess dwelling on the past is just a bad habit of mine, huh…?", 'Acho que ficar remoendo o passado é só um mau hábito meu, né…?', 'I think it\'s cute.', 'Eu acho fofo.', 3),
+      r("I still think I'd run out of MP way too fast. The real world is a scary place…", 'Ainda acho que o meu MP ia acabar rápido demais. O mundo real é assustador…', "I'll help you anytime.", 'Eu te ajudo sempre que precisar.', 3),
+    ]),
+    ('4 → 5', [
+      r("Maybe my luck stat's really high.", 'Vai ver o meu atributo de sorte é muito alto.', "I think you're right.", 'Acho que você tem razão.', 3),
+      r('Nishima… Are you an NPC!?', 'Nishima… Você é um NPC!?', "He's the protagonist.", 'Ele é o protagonista.', 3),
+      r("I'm a completely different person now! No more getting scared of the police! C'mon, tell me I'm cool!", 'Agora sou outra pessoa! Chega de ter medo da polícia! Vai, diz que eu sou demais!', 'You did great.', 'Você mandou muito bem.', 3),
+    ]),
+    ('5 → 6', [
+      r("But one day, she said something to me: 'Good morning.' She started saying it every day from then on.", 'Mas um dia ela me disse uma coisa: "Bom dia." E a partir daí passou a dizer isso todo dia.', 'That must have been a shock.', 'Deve ter sido um choque.', 3),
+      r("I felt terrible, but she just kept yelling at me for reading it…", 'Eu me senti péssima, mas ela só gritava comigo por ter lido…', "You didn't know any better.", 'Você não tinha como saber.', 2),
+      r("I know I promised myself that I'd do this… but when I remember how angry Kana-chan got, I get so scared…", 'Eu sei que prometi a mim mesma que ia fazer isso… mas quando lembro o quanto a Kana-chan ficou brava, fico com muito medo…', 'Are you running away again?', 'Vai fugir de novo?', 2),
+    ]),
+    ('6 → 7', [
+      r("…Apparently, they're still having her model in strange clothes. They're even selling the pictures now…", '…Parece que continuam fazendo ela posar com roupas estranhas. Agora estão até vendendo as fotos…', 'What horrible parents.', 'Que pais horríveis.', 2, '"We have to put a stop to this." (temos que acabar com isso) também dá +2.'),
+      r('Please, help me save her!', 'Por favor, me ajuda a salvar ela!', "I'll do it, for you.", 'Eu faço isso, por você.', 3, '"We\'ll show them the truth." (vamos mostrar a verdade a eles) também dá +3.'),
+    ]),
+    ('7 → 8', [
+      req('complete o pedido do Mementos "Daughter\'s Just a Meal Ticket".'),
+      r("Long story short… we made up! I finally apologized to her.", 'Resumindo… a gente fez as pazes! Finalmente pedi desculpas a ela.', "That's incredible.", 'Que incrível.', 3, '"I\'m glad to hear that." (que bom ouvir isso) também dá +3.'),
+      r("It's all because of you that I could do it!", 'Só consegui por sua causa!', 'You worked really hard too.', 'Você também se esforçou muito.', 3),
+      r("And now I'm getting along with Kana-chan… I'm so glad I cleared that goal.", 'E agora eu e a Kana-chan estamos nos dando bem… Que bom que cumpri essa meta.', 'Congrats.', 'Parabéns.', 2, '"Want more pats?" (quer mais cafuné?) também dá +2.'),
+    ]),
+    ('8 → 9', [
+      r("I'm gonna go back.", 'Eu vou voltar.', "You've really matured.", 'Você amadureceu muito.', 3),
+      r("Then even when we're apart, I can't stop thinking about you…", 'Aí, mesmo quando a gente está longe, não consigo parar de pensar em você…', 'Are you okay, Futaba?', 'Você está bem, Futaba?', 3),
+      r('…Can we skip that last promise?', '…A gente pode pular essa última promessa?', 'If you want.', 'Se você quiser.', 2, '"No way." (de jeito nenhum) também dá +2.'),
+      e('Could you get specific? What kind of teammate am I to you? … Why?', 'Pode ser mais específico? Que tipo de colega eu sou para você? … Por quê?', [
+        ('Because I love you.', 'Porque eu te amo.', 'Caminho do romance'),
+        ('A true friend.', 'Uma amiga de verdade.', 'Caminho da amizade (+2)')]),
+    ]),
+    ('9 → 10', [
+      r("I just hope I can change little by little… like everyone else does.", 'Só espero conseguir mudar aos pouquinhos… como todo mundo.', 'Take your time.', 'Vai no seu tempo.', 3, '"You can do this." e "We\'ll do it together." também dão +3.'),
+      r("Even Kana-chan's trying to step out into the world.", 'Até a Kana-chan está tentando sair para o mundo.', "You can't lose to her.", 'Você não pode perder para ela.', 3),
+    ]),
+  ]),
+'haru': dict(
+  dias='Todos os dias, menos domingo e dias de chuva. Aos domingos, às vezes no portão da escola.',
+  local='Terraço da Shujin, depois da aula.',
+  inicio='Fica disponível depois de 30 de outubro, no terraço da escola.',
+  recompensa='No rank 10, libera a fusão de Mother Harlot e a segunda evolução da Persona da Haru: Milady vira Astarte.',
+  alerta='O rank 2 exige Proficiency (Proficiência) no nível máximo (5).',
+  romance='O romance é decidido no rank 9.',
+  ranks=[
+    ('1', [r("I certainly have plenty of seeds, so if you have a preference, I'll prioritize growing those first.", 'Sementes não faltam, então se você tiver alguma preferência, planto essas primeiro.', 'Sounds good.', 'Parece ótimo.', 3, '"That was our deal." e "Thanks. I\'m counting on you." também dão +3.')]),
+    ('1 → 2', [
+      req('Proficiency (Proficiência) no nível máximo (5).'),
+      r('…Coffee beans.', '…Grãos de café.', 'You like coffee?', 'Você gosta de café?', 3, '"Are you opening a café?" (vai abrir um café?) também dá +3.'),
+      r('He even offered to assist me with asset management. I fear he has an ulterior motive though…', 'Ele até se ofereceu para me ajudar a administrar os bens. Mas temo que ele tenha segundas intenções…', 'He sounds suspicious.', 'Ele parece suspeito.', 3),
+      r('…At least, it\'s possible.', '…Pelo menos, é possível.', 'This is a complex issue.', 'É uma questão complicada.', 3),
+    ]),
+    ('2 → 3', [
+      r("But um… I'm worried what the school might do if they found out about this.", 'Mas… tenho medo do que a escola faria se descobrisse.', "They won't find out.", 'Eles não vão descobrir.', 3, '"It\'ll be OK, I promise." (vai ficar tudo bem, prometo) também dá +3.'),
+      r("So, um… what can I say to decline his offer…?", 'Então… o que eu posso dizer para recusar a proposta dele…?', "I don't want to go with you.", 'Não quero ir com você.', 2),
+      r('Have, um… Have you ever experienced that?', 'Você… você já passou por isso?', 'Not yet.', 'Ainda não.', 3, '"Too many times to count." (vezes demais para contar) também dá +3.'),
+      r('My excuse was that my friend was calling me… so here I am, away from him.', 'A minha desculpa foi que um amigo estava me ligando… então aqui estou, longe dele.', 'Smart response.', 'Resposta esperta.', 3),
+    ]),
+    ('3 → 4', [
+      r('You see, just a single cup of the Dark Ivory coffee here costs roughly six thousand yen.', 'Sabe, uma única xícara do café Dark Ivory aqui custa uns seis mil ienes.', 'It must be amazing.', 'Deve ser incrível.', 3),
+      r("Well, shall we order? I'll be paying for your cup as well.", 'Bem, vamos pedir? Eu pago a sua xícara também.', "I can't let you do that.", 'Não posso deixar você fazer isso.', 3, '"Cheers." (saúde) também dá +3.'),
+      r("Apparently it's brewed using beans gathered from elephant dung.", 'Parece que ele é feito com grãos tirados do cocô de elefante.', 'You mean… poop!?', 'Você quer dizer… cocô!?', 3, 'As outras opções também dão +3.'),
+      r('Speaking of cats, do you think Mona-chan would be able to…?', 'Falando em gatos, será que a Mona-chan conseguiria…?', "Let's ask him.", 'Vamos perguntar para ele.', 3),
+      r('Hey, um… what did you think of him?', 'E aí… o que você achou dele?', "I'm not really sure.", 'Não tenho muita certeza.', 3),
+      r("You took the time out of your schedule to hang out with me, but we ended up dealing with my own drama…", 'Você tirou um tempo para sair comigo, e a gente acabou lidando com os meus problemas…', "Let's get coffee again sometime.", 'Vamos tomar um café de novo qualquer dia.', 3),
+    ]),
+    ('4 → 5', [
+      r("One side has to be deceiving me, correct? I'm honestly suspicious of everyone at this point…", 'Um dos lados tem que estar me enganando, certo? A essa altura, desconfio de todo mundo…', "Somebody's telling the truth.", 'Alguém está falando a verdade.', 3),
+      r("Though now that I think about it… that may be my best chance to help the employees my father left behind…", 'Mas, pensando bem… talvez essa seja a minha melhor chance de ajudar os funcionários que o meu pai deixou…', 'There has to be another way.', 'Tem que haver outro jeito.', 3),
+      r('Would I have just resigned myself to the fate he had made for me…?', 'Será que eu teria simplesmente aceitado o destino que ele traçou para mim…?', "I don't think so.", 'Acho que não.', 3),
+      r('Once I started to imagine that again, this powerful fear came flooding back…', 'Quando comecei a imaginar isso de novo, um medo enorme voltou…', 'Pinch yourself.', 'Belisca você mesma.', 3),
+    ]),
+    ('5 → 6', [
+      r('It says here that the type of roast you want should differ depending on how you want to drink your coffee.', 'Aqui diz que o tipo de torra muda conforme o jeito que você quer tomar o café.', "That's fascinating.", 'Que fascinante.', 3, '"Can you make some for me?" (pode fazer um para mim?) também dá +3.'),
+      r("But that's where the real origin of our family business lies.", 'Mas é aí que está a verdadeira origem do negócio da nossa família.', 'I had no idea.', 'Eu não fazia ideia.', 3),
+      r("I mean, Takakura-san seems to only be focused on profits… At this rate, we'll never lose our black image.", 'Quer dizer, o Takakura-san parece só pensar no lucro… Desse jeito, nunca vamos perder a imagem de empresa exploradora.', 'That would be bad.', 'Isso seria ruim.', 3, '"Black like coffee?" (preta como café?) também dá +3.'),
+      r("He's going to get Okumura Foods as well as my entire inheritance… and I'm totally powerless against him…", 'Ele vai ficar com a Okumura Foods e com toda a minha herança… e eu não posso fazer nada contra ele…', 'Be strong, Haru.', 'Seja forte, Haru.', 3),
+      r("The negativity felt so painful, too much to handle alone, and… before I knew it, I was already calling you.", 'A negatividade doeu tanto, era demais para aguentar sozinha, e… quando vi, já estava te ligando.', 'You can talk to me anytime.', 'Pode falar comigo sempre que quiser.', 3),
+    ]),
+    ('6 → 7', [
+      r("In the end, I'm just not sure what to do…", 'No fim, não sei o que fazer…', 'What do you want to do?', 'O que você quer fazer?', 3),
+      r("But… I don't think you can truly gain the same joy from the low-cost chain Takakura-san is suggesting.", 'Mas… não acho que dá para ter a mesma alegria com a rede barata que o Takakura-san está sugerindo.', 'You should tell him that.', 'Você devia dizer isso a ele.', 3, '"What does Takakura-san think?" e "There has to be a way." também dão +3.'),
+      r("I'll make him see what I'm really thinking… and what's truly important to me.", 'Vou fazer ele entender o que eu realmente penso… e o que é importante para mim.', "That's the spirit.", 'Esse é o espírito.', 3, '"You can do it, Haru." também dá +3.'),
+      r("It's thanks to your support that I can keep pushing forward.", 'É graças ao seu apoio que consigo seguir em frente.', "I'll always have your back.", 'Sempre vou estar do seu lado.', 3),
+    ]),
+    ('7 → 8', [
+      r('The thing that will help me show Takakura-san how I really feel… is right here.', 'O que vai me ajudar a mostrar ao Takakura-san o que eu sinto… está bem aqui.', 'The soil?', 'A terra?', 3),
+      r('I wonder what Takakura-san will think when he tries it…', 'O que será que o Takakura-san vai achar quando provar…', "It'll help him understand you.", 'Vai ajudar ele a te entender.', 3, '"He\'s going to love it." (ele vai adorar) também dá +3.'),
+      r("But if they want to fool people with a low-quality product instead of regaining their trust… I will proudly oppose them.", 'Mas se eles quiserem enganar as pessoas com um produto ruim em vez de reconquistar a confiança delas… vou me opor com orgulho.', "I'll be cheering for you.", 'Vou torcer por você.', 3, '"You\'re amazing, Haru." também dá +3.'),
+      r("I'm already testing the soil I brought home today. I can tell my coffee plants are happy.", 'Já estou testando a terra que levei para casa hoje. Dá para ver que os meus pés de café estão felizes.', 'I want some too.', 'Também quero um pouco.', 3),
+    ]),
+    ('8 → 9', [
+      r('W-Well… um…', 'B-bem… hum…', "I'm sure you'll do great.", 'Tenho certeza de que você vai arrasar.', 3, '"Give it all you\'ve got, Haru." também dá +3.'),
+      r('…Thank you.', '…Obrigada.', "You're very welcome.", 'Por nada.', 3, '"You did amazing." (você foi incrível) também dá +3.'),
+      e('Why do you think…?', 'Por que você acha que…?', [
+        ('I like you too, Haru.', 'Eu também gosto de você, Haru.', 'Caminho do romance'),
+        ('He saw us as good friends.', 'Ele via a gente como bons amigos.', 'Caminho da amizade')]),
+      r('If only you could smell it too.', 'Se você pudesse sentir o cheiro também…', 'You sound so happy.', 'Você parece tão feliz.', 3, lig=True),
+    ]),
+    ('9 → 10', [
+      r("I think my presence angered some people at first, but in the end they all listened to my thoughts.", 'Acho que a minha presença irritou algumas pessoas no começo, mas no fim todos me ouviram.', "You've done great, Haru.", 'Você foi muito bem, Haru.', 3),
+      r("It'll be a shop that people love, like Grandfather's… and like this place. What do you think?", 'Vai ser uma loja que as pessoas amam, como a do vovô… e como este lugar. O que você acha?', "I'm sure you'll succeed.", 'Tenho certeza de que vai dar certo.', 3),
+    ]),
+  ]),
+'akechi': dict(
+  dias='Quarta e sábado à noite. De meados de julho a meados de agosto, também terça e sábado.',
+  local='Kichijoji, no bar de dardos e sinuca.',
+  inicio='Começa em 10 de junho, com a história.',
+  recompensa='No rank 10, libera a fusão de Metatron. Os ranks 9 e 10 dão as habilidades Endure e Protect ao Akechi.',
+  alerta='Chegue ao rank 8 antes de 18 de novembro. Sem isso, o Confidant trava e você perde o terceiro semestre, a parte nova do Royal.',
+  ranks=[
+    ('1', [livre('O rank 1 vem com a história. Nenhuma resposta muda os pontos.')]),
+    ('1 → 2', [
+      r('I found myself with some free time…', 'Acabei ficando com um tempo livre…', 'You always seem so busy.', 'Você sempre parece tão ocupado.', 2),
+      r('How will you handle this?', 'Como você vai lidar com isso?', 'Shoot very carefully.', 'Atirar com muito cuidado.', 2, '"I\'ll go for a power shot." (vou numa tacada forte) também dá +2.'),
+      r("Frankly, I didn't expect you to see through it.", 'Sinceramente, não esperava que você percebesse.', 'I see a lot of things.', 'Eu percebo muita coisa.', 3),
+      r('…we could go out again sometime.', '…a gente podia sair de novo qualquer dia.', 'As rivals?', 'Como rivais?', 2, lig=True),
+    ]),
+    ('2 → 3', [
+      r("Looks like I've been spotted.", 'Parece que fui reconhecido.', "Should've figured.", 'Era de se esperar.', 3),
+      r('…too careless with my words around you.', '…descuidado demais com as palavras perto de você.', "Wasn't it fun?", 'Não foi divertido?', 2, lig=True),
+    ]),
+    ('3 → 4', [
+      r('You get to hear some great performers here.', 'Aqui dá para ouvir uns músicos ótimos.', 'Now this is my kind of club.', 'Esse sim é o meu tipo de lugar.', 3),
+      r("Well then, why don't we get some drinks?", 'Então, que tal pedirmos algo para beber?', 'Any recommendations?', 'Alguma recomendação?', 3),
+      r('How relaxing. I really do like coming here.', 'Que relaxante. Gosto muito de vir aqui.', "It's a great place.", 'É um lugar ótimo.', 2),
+      r('That reminds me, do you cook?', 'Por falar nisso, você cozinha?', 'Pretty frequently.', 'Com bastante frequência.', 3, '"I can use a microwave…" (sei usar o micro-ondas…) também dá +3.'),
+      r("It's a euphoria like when I manage to solve a case.", 'É uma euforia, como quando consigo resolver um caso.', 'I kinda get it.', 'Meio que entendo.', 2, lig=True),
+    ]),
+    ('4 → 5', [
+      r('What a realistic game.', 'Que jogo realista.', 'Are you used to gunplay?', 'Você está acostumado com tiroteio?', 2),
+      r('All this reminded me of running around the house…', 'Tudo isso me lembrou de correr pela casa…', 'You wanted to be a hero?', 'Você queria ser um herói?', 3),
+      r("I wish I'd played better.", 'Queria ter jogado melhor.', 'You did fine.', 'Você foi bem.', 2, 'As outras opções também dão +2.', lig=True),
+    ]),
+    ('5 → 6', [
+      r("Ahh, this feels wonderful… It's been a while.", 'Ahh, que delícia… Fazia tempo.', 'A while, huh?', 'Fazia tempo, é?', 3),
+      r('Whenever she had to bring a man home…', 'Sempre que ela precisava levar um homem para casa…', "…You've been through a lot.", '…Você passou por muita coisa.', 2),
+      r('I know the hot water can make people dizzy…', 'Sei que a água quente pode deixar as pessoas tontas…', 'This is nothing.', 'Isso não é nada.', 3, '"I\'ll stay until you\'re ready." (fico até você estar pronto) também dá +3.'),
+      r('I think I feel a little lightheaded.', 'Acho que estou meio tonto.', 'Same.', 'Eu também.', 3),
+      r('I wonder why I told you? Curious indeed.', 'Por que será que eu te contei? Curioso.', 'Because we get along.', 'Porque a gente se dá bem.', 2, '"Because we\'re similar." (porque somos parecidos) também dá +2.'),
+      r('We\'re both victims of the adults who unfairly impacted our lives.', 'Nós dois somos vítimas de adultos que afetaram a nossa vida de forma injusta.', "I think you're right.", 'Acho que você tem razão.', 3),
+      r("…perhaps they'd say I wasn't acting like the Detective Prince.", '…talvez dissessem que eu não estava agindo como o Príncipe Detetive.', 'My bad, I guess.', 'Foi mal, acho.', 2, lig=True),
+    ]),
+    ('6 → 7', [
+      r('You have to be indirect, but precise, to land it in the pocket…', 'Tem que ser indireto, mas preciso, para encaçapar…', "That's why it's so fun.", 'É por isso que é tão divertido.', 3),
+      r("I'm impressed that you beat me. You've become quite skilled.", 'Estou impressionado que você me venceu. Você ficou bem habilidoso.', "I couldn't let myself lose.", 'Eu não podia me deixar perder.', 3),
+    ]),
+    ('7 → 8', [
+      r('If we had fought to the end, do you see yourself winning?', 'Se a gente tivesse lutado até o fim, você acha que venceria?', "I definitely wouldn't lose.", 'Com certeza eu não perderia.', 3),
+      r("You're the one person I refuse to lose to.", 'Você é a única pessoa para quem eu me recuso a perder.', "Really hate losing, don't you?", 'Você odeia perder mesmo, né?', 2),
+    ]),
+    ('8 → 10', [livre('Os ranks 9 e 10 acontecem com a história, e as escolhas mudam o final. Para não estragar a surpresa, não mostramos essas escolhas aqui.')]),
+  ]),
+'kasumi': dict(
+  dias='Na hora do almoço, na escola, e depois da aula, em Kichijoji. Em junho, setembro, outubro e novembro, só às quartas. Em julho, agosto e dezembro, às vezes também às quintas e domingos.',
+  local='Escola Shujin (almoço) e Kichijoji (depois da aula).',
+  inicio='Começa em 30 de maio, no passeio da escola, com a história.',
+  recompensa='Cada rank aumenta o HP do protagonista. O rank 10 libera a segunda evolução da Persona dela.',
+  alerta='Prazo: chegue ao rank 5 até 18 de dezembro. As fontes dão datas um pouco diferentes, então não deixe para a última hora. Os ranks 6 a 10 só acontecem no terceiro semestre.',
+  romance='O romance é decidido no rank 9, no terceiro semestre.',
+  ranks=[
+    ('1', [livre('O rank 1 vem com a história. Nenhuma resposta muda os pontos.')]),
+    ('1 → 2', [
+      r("It's all about the harmony between the internal and external oblique muscles... I can't get enough of it!", 'O segredo é a harmonia entre os oblíquos internos e externos... Não me canso disso!', "We're just getting started.", 'A gente só está começando.', 2, '"I\'m so done with this." (já cansei disso) também dá +2.'),
+      r("I'm actually not doing so great at the moment, so I'm not sure I could manage anything too strenuous.", 'Na verdade, não estou muito bem agora, então não sei se aguento algo muito puxado.', 'Next time, then.', 'Da próxima vez, então.', 2),
+      r("Then my stomach wouldn't stop growling in my meeting.", 'Aí a minha barriga não parava de roncar na reunião.', 'Impressive.', 'Impressionante.', 2, lig=True),
+    ]),
+    ('2 → 3', [
+      r("And I figured something out! It's this!", 'E eu descobri uma coisa! É isto!', 'Making Bento?', 'Fazer bentô?', 3),
+      r('Do you want it?', 'Você quer?', "I'm touched!", 'Fiquei emocionado!', 2, '"It looks delicious." (parece delicioso) também dá +2.'),
+      r("Let's dig in!", 'Vamos comer!', 'Is that all for you?', 'Isso tudo é para você?', 3),
+      r('You okay? Your eyes are glazing over...', 'Tudo bem? O seu olhar está perdido...', "It's definitely unique.", 'Com certeza é único.', 2),
+      r('I thought it was so great when I presented it to you, and now...', 'Eu achei que estava tão bom quando te mostrei, e agora...', 'You could try again sometime?', 'Você podia tentar de novo um dia?', 3, '"Just keep at it." (continua tentando) também dá +3.'),
+    ]),
+    ('3 → 4', [
+      r("I've been wanting to come here for a while, but I never had the chance to drop by.", 'Faz tempo que eu queria vir aqui, mas nunca tive a chance.', "You're looking to buy?", 'Você quer comprar?', 2),
+      r('You look so cool! What do you think?', 'Você está tão estiloso! O que acha?', 'A pretty modern look.', 'Um visual bem moderno.', 3),
+      r('Would you mind poking around with me for a bit longer?', 'Você se importa de olhar mais um pouco comigo?', 'Of course.', 'Claro.', 2),
+      r("I don't know how to describe it. It just seems perfect for my dad somehow.", 'Não sei explicar. Só parece perfeito para o meu pai.', 'Good choice.', 'Boa escolha.', 2),
+      r("The more I thought about it, the more... empty I felt. Like I wasn't even me anymore.", 'Quanto mais eu pensava nisso, mais... vazia eu me sentia. Como se eu nem fosse mais eu.', 'Everyone deals with that.', 'Todo mundo passa por isso.', 2),
+      r('He was so happy with them!', 'Ele ficou tão feliz com eles!', "I'm glad to hear that.", 'Que bom ouvir isso.', 2, lig=True),
+    ]),
+    ('4 → 5', [
+      r("Probably didn't expect to be meeting me at the batting center, huh?", 'Aposto que você não esperava me encontrar no centro de rebatidas, né?', "It's a surprise, yeah.", 'É uma surpresa, sim.', 2),
+      r('What do you think? That could work, right?', 'O que acha? Isso pode dar certo, né?', "Go ahead. I'll watch.", 'Vai lá. Eu fico olhando.', 3),
+      r('I did it, Senpai! I hit the ball!', 'Consegui, Senpai! Acertei a bola!', 'I saw!', 'Eu vi!', 3, '"Congratulations." (parabéns) também dá +3.'),
+      r("I'd forgotten how it felt to work that hard on someone else's behalf...", 'Eu tinha esquecido como é se esforçar tanto por outra pessoa...', "That's important.", 'Isso é importante.', 3),
+      r('Was there anything else you wanted to try, Senpai?', 'Tem mais alguma coisa que você queria tentar, Senpai?', 'Swimming.', 'Natação.', 3, '"Gymnastics." (ginástica) também dá +3.', lig=True),
+    ]),
+    ('5 → 6', [livre('Sem escolhas que mudem os pontos (só na ligação: "You have to face it." ou "So what if it is?", +2).')], 'spoiler'),
+    ('6 → 7', [
+      r('Siiigh...', 'Aaai...', 'You okay?', 'Tudo bem?', 2),
+      r("I'm just worthless after all…", 'No fim, eu não valho nada…', "That isn't true.", 'Isso não é verdade.', 3),
+      r('Senpai, will you go out with me again?', 'Senpai, sai comigo de novo?', 'Of course.', 'Claro.', 3, '"Another love confession?" (outra declaração de amor?) também dá +3.'),
+      r('You might be just as tough as Kasumi... Amazing.', 'Você pode ser tão durona quanto a Kasumi... Incrível.', 'I love a good challenge.', 'Adoro um bom desafio.', 2, lig=True),
+    ], 'spoiler'),
+    ('7 → 8', [
+      r("Well, I guess it's important to have a balanced diet...?", 'Bem, acho que é importante ter uma alimentação equilibrada...?', 'Walk up to Sumire', 'Ir até a Sumire', 3),
+      r("I don't even know if I'm worth showing off, let alone how to do it...", 'Nem sei se eu mereço aparecer, quanto mais como fazer isso...', "I'm here for you.", 'Estou aqui por você.', 3),
+      r('Um, what do you think?', 'Hum, o que você acha?', "I'm in love.", 'Estou apaixonado.', 3),
+      r("I don't think that'd change how I feel about it.", 'Não acho que isso mudaria o que eu sinto.', 'Sounds like progress.', 'Parece um progresso.', 3),
+    ], 'spoiler'),
+    ('8 → 9', [
+      r("I hope it's not too much trouble.", 'Espero que não seja muito incômodo.', "It's no problem.", 'Não é problema nenhum.', 3, '"We\'ll call it holiday hours." também dá +3.'),
+      r("I'd like you to be there when I do... Is that okay?", 'Queria que você estivesse lá quando eu fizer isso... Pode ser?', 'Definitely.', 'Com certeza.', 3, '"Of course." também dá +3.'),
+      r('I talked about wanting you to see me, and how that helped me stop worrying?', 'Lembra que eu falei que queria que você me visse, e que isso me ajudou a parar de me preocupar?', 'Of course I do.', 'Claro que lembro.', 3),
+      r('I hope I still helped Kasumi somehow...', 'Espero ter ajudado a Kasumi de algum jeito...', 'I know you did.', 'Sei que ajudou.', 3, 'As outras opções também dão +3.'),
+      r('There\'s something I need to tell you, Senpai!', 'Tenho uma coisa para te dizer, Senpai!', 'Go ahead.', 'Pode falar.', 3),
+      e('(ela se declara)', '(ela se declara)', [
+        ('I love you too.', 'Eu também te amo.', 'Caminho do romance'),
+        ("Let's stay friends, okay?", 'Vamos continuar amigos, tá?', 'Caminho da amizade')]),
+    ], 'spoiler'),
+    ('9 → 10', [
+      r('I genuinely can\'t thank you enough.', 'Sinceramente, não tenho como te agradecer.', 'You did all the work.', 'Você fez tudo.', 3, 'As outras opções também dão +3.'),
+      r('I want to keep my promise with her.', 'Quero cumprir a minha promessa com ela.', "I'm counting on you.", 'Conto com você.', 3),
+    ], 'spoiler'),
+  ]),
+'maruki': dict(
+  dias='Segunda, terça, quarta e sexta, de dia.',
+  local='Sala do conselheiro, no 1º andar da Shujin.',
+  inicio='Começa em 13 de maio, com a história.',
+  recompensa='No rank 10, a habilidade Wakefulness melhora a recuperação de SP da Mindfulness (do rank 5).',
+  alerta='Não passa do rank 5 antes de 19 de setembro. Chegue ao rank 9 antes de 18 de novembro. Sem isso, você perde o terceiro semestre, a parte nova do Royal.',
+  ranks=[
+    ('1', [livre('O rank 1 vem com a história. Nenhuma resposta muda os pontos.')]),
+    ('1 → 2', [
+      r('Welcome! Thank you for coming.', 'Bem-vindo! Obrigado por vir.', 'We made a deal.', 'A gente fez um acordo.', 2, '"I\'m a little nervous." (estou meio nervoso) também dá +2.'),
+      r("Maybe that's a little weird for you to hear from a guy you just met, huh?", 'Talvez seja meio estranho ouvir isso de alguém que você acabou de conhecer, né?', 'But it all sounds right.', 'Mas tudo faz sentido.', 3),
+      r("You can have them! They're yours!", 'Pode ficar! São seus!', 'Well, okay.', 'Bom, tá bem.', 2),
+    ]),
+    ('2 → 3', [
+      r("I'm glad the ones who came to me have taken some steps toward recovery.", 'Fico feliz que quem me procurou deu alguns passos para se recuperar.', 'So they have, huh?', 'Deram mesmo, né?', 2, '"Thanks to you, probably." também dá +2.'),
+      r('You remember how I asked you to help me with my research?', 'Lembra que eu pedi a sua ajuda na minha pesquisa?', 'Of course.', 'Claro.', 2, '"Yeah, for our deal." também dá +2.'),
+      r('Do you have any thoughts on this kind of pain?', 'O que você pensa sobre esse tipo de dor?', 'That one seems necessary.', 'Essa parece necessária.', 2),
+      r('You helped me realize that purpose again. Thank you.', 'Você me ajudou a lembrar desse propósito. Obrigado.', 'Did that help?', 'Isso ajudou?', 2, '"Don\'t worry about it." também dá +2.'),
+      r('I thought I\'d thank you once again for your help earlier.', 'Quis agradecer de novo pela ajuda de antes.', 'Good work over there.', 'Bom trabalho lá.', 2, lig=True),
+    ]),
+    ('3 → 4', [
+      r("I had no idea a cat's claws were so sharp...", 'Não fazia ideia de que as garras de um gato eram tão afiadas...', 'I know, right…?', 'Pois é, né…?', 3),
+      r('...like putting antibiotics on a scratch.', '...como passar antibiótico num arranhão.', "Is that what you're researching?", 'É isso que você está pesquisando?', 3),
+      r("We'll even be able to perform more effective treatment for those people with wounded hearts.", 'Vamos até conseguir tratar melhor as pessoas de coração ferido.', "That's a grand plan.", 'É um plano grandioso.', 2, '"You\'re so kind." também dá +2.'),
+      r("I'm on a shoestring budget, so I wouldn't be able to pay you!", 'Estou com o orçamento apertado, então não teria como te pagar!', 'That sounds fun.', 'Parece divertido.', 3),
+      r('Is your schoolwork being affected?', 'Os seus estudos estão sendo prejudicados?', 'I feel completely fine.', 'Estou ótimo.', 2, lig=True),
+    ]),
+    ('4 → 5', [
+      r('Go ahead, enjoy!', 'Vai, aproveita!', 'This looks great.', 'Parece ótimo.', 3),
+      r("You can see this law in action just by observing how excited people get over limited-edition merchandise.", 'Dá para ver essa lei funcionando só de observar como as pessoas ficam empolgadas com produtos de edição limitada.', "You know, you're right.", 'Sabe que você tem razão?', 3),
+      r('Your unconscious desires may have changed the taste of the cookie?', 'Os seus desejos inconscientes podem ter mudado o gosto do biscoito?', 'My senses lied to me!', 'Os meus sentidos me enganaram!', 2, '"Hey, as long as it tastes good." também dá +2.'),
+      r('It would have been a subjective truth of your reality.', 'Seria uma verdade subjetiva da sua realidade.', 'I guess so.', 'Acho que sim.', 2),
+      r('It ended up being another big academic discussion...', 'Acabou virando outra grande discussão acadêmica...', "I really don't mind.", 'Não me importo nem um pouco.', 2, lig=True),
+    ]),
+    ('5 → 6', [
+      req('só depois de 19 de setembro.'),
+      r('This is fantastic.', 'Isso é fantástico.', 'Another cup?', 'Mais uma xícara?', 2, '"We\'ve got curry too." (também tem curry) também dá +2.'),
+      r("I'd appreciate if you'd help me talk through this again.", 'Ficaria grato se você me ajudasse a pensar nisso de novo.', 'I can do that.', 'Posso fazer isso.', 3),
+      r("I don't think that would be enough to finally beat trauma. And I guess that's what I ultimately realized.", 'Não acho que isso bastaria para vencer um trauma de vez. E acho que foi isso que eu percebi no fim.', 'So give up.', 'Então desiste.', 2),
+      r('Sorry for... hah... rushing out... phew... so suddenly... hah... earlier...', 'Desculpa por… ufa… sair correndo… ufa… tão de repente… mais cedo…', 'Calm down.', 'Calma.', 2, lig=True),
+    ]),
+    ('6 → 7', [
+      r("I guess I've taken an academic interest in them.", 'Acho que fiquei com um interesse acadêmico por eles.', 'You really are dedicated.', 'Você é dedicado mesmo.', 3),
+      r('How is such a feat even possible? Any ideas, Joker?', 'Como uma coisa dessas é possível? Alguma ideia, Joker?', 'No idea.', 'Não faço ideia.', 3, '"As in, removing them?" (tipo, tirar elas?) também dá +3.'),
+      r("You think I'm getting anywhere here?", 'Você acha que estou chegando a algum lugar?', 'Sounds pretty far-fetched.', 'Parece meio forçado.', 3, '"It\'s intriguing." (é intrigante) também dá +3.'),
+    ]),
+    ('7 → 8', [
+      r("I know it's been a while since you've had one, too!", 'Sei que faz tempo que você não come um também!', 'What do you mean?', 'Como assim?', 3),
+      r("I'd like to take you to that buffet, as my way of thanking you. How does that sound?", 'Queria te levar naquele bufê, como agradecimento. O que acha?', 'Ooh, really?', 'Opa, sério?', 3),
+      r('No holding back! Eat as much as you please!', 'Sem cerimônia! Come o quanto quiser!', 'Thanks for the food!', 'Obrigado pela comida!', 3),
+      r("Oh, he's uhhh... how do I put it?", 'Ah, ele é… como posso dizer?', "We've made a deal.", 'A gente fez um acordo.', 3),
+      r('My paper is finally almost finished.', 'O meu artigo finalmente está quase pronto.', 'Congratulations.', 'Parabéns.', 3, '"Way to go." também dá +3.'),
+      r("Don't you wanna congratulate him too?", 'Você não quer dar os parabéns para ele também?', 'I sure do.', 'Claro que quero.', 2, '"Let\'s celebrate." também dá +2.'),
+      r("Maybe it's because he knows I'm a little careless, though.", 'Talvez seja porque ele sabe que sou meio descuidado.', "He's a good friend.", 'Ele é um bom amigo.', 2, lig=True),
+    ]),
+    ('8 → 9', [
+      r("I think this'll probably be the last time I come to you about the paper.", 'Acho que esta vai ser a última vez que te procuro por causa do artigo.', 'Kind of sad...', 'Meio triste...', 3),
+    ]),
+    ('9 → 10', [livre('O rank 10 vem com a história, se você chegou ao rank 9 antes de 18 de novembro. Nenhuma resposta muda os pontos.')]),
   ]),
 }
