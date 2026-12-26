@@ -15,7 +15,11 @@ FONTES = [('RPG Site', 'https://www.rpgsite.net/feature/5479-persona-5-social-st
 def momento(m):
     if m.get('livre'):
         return f'      <li class="momento nota">{e(m["situacao"])}</li>'
-    out = ['      <li class="momento">', f'        <p class="aula-pergunta">{e(m["situacao"])}</p>']
+    out = ['      <li class="momento">']
+    if m['lig']:
+        out.append('        <p class="aula-data">Ligação (só no Royal)</p>')
+    out.append(f'        <p class="fala" lang="en">“{e(m["fala"])}”</p>')
+    out.append(f'        <p class="fala-pt">{e(m["fala_pt"])}</p>')
     if m['escolha']:
         out.append('        <ul class="escolhas">')
         for en, pt, efeito in m['escolha']:
@@ -64,7 +68,7 @@ def main():
     <div>
       <p class="chapeu">{e(p["numero"])} · {e(p["arcana"])} ({e(p["arcana_en"])})</p>
       <h1>{e(p["nome"])}: respostas do Confidant</h1>
-      <p class="lead">A melhor resposta de cada rank, com os pontos que ela dá. As respostas aparecem em inglês, como no jogo, com a tradução embaixo.</p>
+      <p class="lead">A melhor resposta de cada rank, com os pontos que ela dá. As falas e as respostas aparecem em inglês, como no jogo original, com a tradução em português embaixo, para quem joga com o mod de legendas em português ou tem dificuldade com o inglês das ruas.</p>
     </div>
   </div>
   <div class="tabela-caixa">
