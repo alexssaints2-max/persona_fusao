@@ -37,7 +37,7 @@ CONFIDANTS = [
       'A partir de 24 de maio, com uma ligação feita do café LeBlanc.', 'Faz tarefas por você e economiza tempo.', romance=True),
     c('mishima', 'Yuuki Mishima', 'A Lua', 'Moon', 'XVIII', None, 'Escola Shujin', 'Colega de classe que cuida do site dos fãs dos Ladrões Fantasmas.',
       'Em maio, com a história.', 'Mais experiência, inclusive para quem fica na reserva.'),
-    c('sojiro', 'Sojiro Sakura', 'O Hierofante', 'Hierophant', 'V', None, 'Pela cidade', 'O dono do café LeBlanc, onde você mora.',
+    c('sojiro', 'Sojiro Sakura', 'O Hierofante', 'Hierophant', 'V', 'hierophant.png', 'Pela cidade', 'O dono do café LeBlanc, onde você mora.',
       'A partir de 20 de abril, no café LeBlanc.', 'Ensina café e curry que recuperam SP.',
       alerta='Este Confidant fica travado num rank até você avançar na história.'),
     c('chihaya', 'Chihaya Mifune', 'A Fortuna', 'Fortune', 'X', None, 'Pela cidade', 'Uma vidente que diz ver o futuro.',
