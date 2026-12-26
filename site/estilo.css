@@ -268,3 +268,29 @@ body.tema-p6 .topo { border-bottom-color: #0E1433; }
 .jogo .video figcaption { font-size: 13px; }
 a.estado { align-self: flex-start; }
 .jogo a.estado:hover { color: var(--ouro-claro); }
+
+/* Persona 5 Royal: vermelho, quadros em preto */
+body.tema-p5 {
+  --texto: #FFFFFF; --texto-suave: #FFE3E3; --texto-apagado: #FFD0D0;
+  --ouro: #FFFFFF; --ouro-claro: #FFE3E3; --borda: #9E0E12;
+  --cartao: #141414; --carta: #1C1C1C;
+  background: #D7141A;
+}
+.tema-p5 :is(.ferramenta, .carta, .sl, .momento, .aviso, .dica, .tabela-caixa) {
+  --texto: #FFFFFF; --texto-suave: #D9D9D9; --texto-apagado: #B8B8B8;
+  --ouro: #FF5A5F; --ouro-claro: #FF8A8E; --borda: #333333;
+  border-color: #000000;
+}
+.tema-p5 .tabela-caixa { background: #141414; }
+.tema-p5 .chapeu { color: #FFFFFF; }
+.tema-p5 .botao-ouro { background: #111111; color: #FFFFFF; }
+.tema-p5 .botao-ouro:hover { background: #000000; color: #FFE3E3; }
+.tema-p5 .botao-contorno { border-color: #FFFFFF; color: #FFFFFF; }
+.tema-p5 .botao-contorno:hover { background: #FFFFFF; color: #D7141A; }
+.tema-p5 .secao-faixa { background: #B31015; border-color: #9E0E12; }
+.tema-p5 .prova { background: #B31015; border-color: #000000; }
+.tema-p5 .topo { border-bottom-color: #000000; }
+.tema-p5 .carta { border-color: #000000; }
+.tema-p5 .sl-carta { border-color: #FF5A5F; }
+.artigo .sl-alerta { margin-top: 6px; font-size: 14px; color: #FFD43B; }
+.tema-p5 .artigo .sl-alerta { color: #FF8A8E; }
