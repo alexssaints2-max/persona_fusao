@@ -20,8 +20,11 @@ def momento(m):
     out = ['      <li class="momento">']
     if m['lig']:
         out.append('        <p class="aula-data">Ligação (só no Royal)</p>')
-    out.append(f'        <p class="fala" lang="en">“{e(m["fala"])}”</p>')
-    out.append(f'        <p class="fala-pt">{e(m["fala_pt"])}</p>')
+    if m['fala']:
+        out.append(f'        <p class="fala" lang="en">“{e(m["fala"])}”</p>')
+        out.append(f'        <p class="fala-pt">{e(m["fala_pt"])}</p>')
+    else:
+        out.append(f'        <p class="aula-pergunta">{e(m["fala_pt"])}</p>')
     if m['escolha']:
         out.append('        <ul class="escolhas">')
         for en, pt, efeito in m['escolha']:
