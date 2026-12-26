@@ -60,7 +60,8 @@ def main():
         partes, spoiler = [], []
         for item in d['ranks']:
             n, ms = item[0], item[1]
-            bloco = f'  <section class="rank">\n    <h2>Rank {e(n)}</h2>\n    <ul class="momentos">\n' + '\n'.join(momento(m) for m in ms) + '\n    </ul>\n  </section>'
+            titulo_rank = f'Rank {n}' if n[0].isdigit() else n
+            bloco = f'  <section class="rank">\n    <h2>{e(titulo_rank)}</h2>\n    <ul class="momentos">\n' + '\n'.join(momento(m) for m in ms) + '\n    </ul>\n  </section>'
             (spoiler if len(item) > 2 else partes).append(bloco)
         if spoiler:
             partes.append('  <details class="spoiler">\n    <summary>Mostrar os ranks do terceiro semestre (contém spoilers)</summary>\n' + '\n'.join(spoiler) + '\n  </details>')
