@@ -30,7 +30,7 @@ CONFIDANTS = [
     c('kasumi', 'Kasumi Yoshizawa', 'A Fé', 'Faith', '—', None, 'Escola Shujin', 'Aluna nova da Shujin e ginasta de destaque. Só existe no Royal.',
       'Com a história, conversando com ela.', 'Aumenta o HP do protagonista e melhora as emboscadas.', romance=True,
       alerta='Este Confidant vai só até o rank 5, e você precisa chegar lá até 18 de dezembro.'),
-    c('maruki', 'Takuto Maruki', 'O Conselheiro', 'Councillor', '—', None, 'Escola Shujin', 'O novo conselheiro da escola. Só existe no Royal.',
+    c('maruki', 'Takuto Maruki', 'O Conselheiro', 'Councillor', '—', 'councillor.png', 'Escola Shujin', 'O novo conselheiro da escola. Só existe no Royal.',
       'Em maio, com a história, na sala do conselheiro, no 1º andar da escola.', 'Aumenta o SP do protagonista e dá chance de curar problemas de status.',
       alerta='Chegue ao rank 9 até 18 de novembro.'),
     c('kawakami', 'Sadayo Kawakami', 'A Temperança', 'Temperance', 'XIV', 'image9.png', 'Escola Shujin', 'A sua professora.',
