@@ -193,12 +193,12 @@ RESPOSTAS = {
 'makoto': dict(
   dias='Terça, quinta, sábado e domingo, de dia. Em dias de chuva, também à noite.',
   local='3º andar da Shujin, perto da sala do grêmio. Às vezes, no portão da escola.',
-  inicio='Fica disponível depois que você termina o Palace do Kaneshiro.',
+  inicio='Fica disponível depois que você termina o Palace do Kaneshiro. Exige Knowledge (Conhecimento) nível 3.',
   recompensa='No rank 10, libera a fusão de Cybele e a segunda evolução da Persona da Makoto: Johanna vira Anat.',
   alerta='O rank 6 só acontece com Charm (Charme) no nível máximo. O rank 9 só aparece depois que você conversa duas vezes com o homem irritado perto da livraria de Shinjuku e pergunta pelo Tsukasa.',
   romance='O romance é decidido no rank 9.',
   ranks=[
-    ('1', [r("I've had all kinds of new experiences today… and it's even been a little fun.", 'Tive todo tipo de experiência nova hoje… e até que foi um pouco divertido.', "Let's go again sometime.", 'Vamos de novo um dia.', 3, '"It\'s a new you." e "The red-light district next?" também dão +3.')]),
+    ('1', [req('Knowledge (Conhecimento) nível 3.'), r("I've had all kinds of new experiences today… and it's even been a little fun.", 'Tive todo tipo de experiência nova hoje… e até que foi um pouco divertido.', "Let's go again sometime.", 'Vamos de novo um dia.', 3, '"It\'s a new you." e "The red-light district next?" também dão +3.')]),
     ('1 → 2', [
       r('I heard there were quite a few brothels as well.', 'Ouvi dizer que também tem vários bordéis.', "You're very well informed.", 'Você está bem informada.', 2),
       r("If you hadn't been there to rescue me, I…", 'Se você não estivesse lá para me salvar, eu…', 'That was dangerous.', 'Isso foi perigoso.', 3),
@@ -810,7 +810,7 @@ RESPOSTAS = {
   local='Igreja de Kanda.',
   inicio='A partir de 26 de junho, à noite, depois que o Yusuke fala dela no rank 2 dele. Kanda abre com uma reportagem na TV em 25 de junho.',
   recompensa='No rank 10, libera a fusão de Lucifer.',
-  alerta='Para começar, você precisa de Charm (Charme) nível 3.',
+  alerta='Para começar, você precisa de Charm (Charme) nível 3. O rank 8 exige Knowledge (Conhecimento) no nível máximo.',
   romance='O romance é decidido no rank 9.',
   ranks=[
     ('1', [req('Charm (Charme) nível 3.'), r(None, 'Vocês trocam contato.', 'Lucky me.', 'Que sorte a minha.', 3)]),
@@ -824,7 +824,7 @@ RESPOSTAS = {
       r(None, 'Quando ela fala do jogo decisivo:', 'I believe in you.', 'Eu acredito em você.', 3),
       r(None, 'No meio do rank 7:', "That won't work.", 'Isso não vai dar certo.', 2),
     ]),
-    ('7 → 8', [r(None, 'Quando ela comenta sobre a mãe:', "I'm glad her heart changed.", 'Que bom que o coração dela mudou.', 3)]),
+    ('7 → 8', [req('Knowledge (Conhecimento) no nível máximo (5).'), r(None, 'Quando ela comenta sobre a mãe:', "I'm glad her heart changed.", 'Que bom que o coração dela mudou.', 3)]),
     ('8 → 9', [
       r(None, 'Antes da partida:', 'Give it all you got.', 'Dá tudo de si.', 2),
       r(None, 'Quando ela conta a decisão:', 'A very queenly decision.', 'Uma decisão digna de rainha.', 3),

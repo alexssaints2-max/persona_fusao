@@ -84,6 +84,12 @@ def main():
         <span class="desc">Descubra como criar qualquer Persona do Royal, com fusões especiais e habilidades.</span>
         <span class="estado">Disponível</span>
       </a>
+      <a class="ferramenta" href="/persona-5-royal/atributos/">
+        <span class="num">IV</span>
+        <strong>Atributos sociais</strong>
+        <span class="desc">Como aumentar Knowledge, Guts, Proficiency, Kindness e Charm, e quais Confidants pedem cada um.</span>
+        <span class="estado">Disponível</span>
+      </a>
     </div>
   </section>
 
