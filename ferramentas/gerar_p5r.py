@@ -106,8 +106,16 @@ def main():
     for g in GRUPOS:
         blocos.append(f'  <h2>{e(g)}</h2>\n  <div class="links-lista">')
         for p in [x for x in CONFIDANTS if x['grupo'] == g]:
-            arte = (f'<div class="sl-carta com-imagem">{img(p, 96)}</div>' if p['carta']
-                    else f'<div class="sl-carta" aria-hidden="true">{e(p["numero"])}</div>')
+            frente = img(p, 96) if p['carta'] else f'<span class="flip-numero">{e(p["numero"])}</span>'
+            if os.path.exists(os.path.join(SITE, 'img', 'retratos-p5r', f'{p["slug"]}.webp')):
+                arte = (f'<div class="sl-carta com-imagem"><button class="flip flip-pequena tem-retrato" type="button" data-auto="nao" aria-pressed="false" '
+                        f'aria-label="Virar a carta e ver {e(p["nome"])}"><span class="flip-interno">'
+                        f'<span class="flip-face flip-frente">{frente}</span>'
+                        f'<span class="flip-face flip-verso"><img src="/img/retratos-p5r/{p["slug"]}.webp" alt="{e(p["nome"])}" loading="lazy"></span>'
+                        f'</span></button></div>')
+            else:
+                arte = (f'<div class="sl-carta com-imagem">{img(p, 96)}</div>' if p['carta']
+                        else f'<div class="sl-carta" aria-hidden="true">{e(p["numero"])}</div>')
             tag = ' <span class="tag">Romance</span>' if p['romance'] else ''
             alerta = f'\n        <p class="sl-alerta"><strong>Prazo:</strong> {e(p["alerta"])}</p>' if p['alerta'] else ''
             blocos.append(f'''    <article class="sl" id="{p["slug"]}">
@@ -128,7 +136,7 @@ def main():
   <p class="trilha"><a href="/persona-5-royal/">Persona 5 Royal</a> › Confidants</p>
   <p class="chapeu">Persona 5 Royal</p>
   <h1>Os Confidants do Persona 5 Royal</h1>
-  <p class="lead">Quem é cada Confidant, quando e onde começar, e o que ele libera. Sem spoilers do terceiro semestre.</p>
+  <p class="lead">Quem é cada Confidant, quando e onde começar, e o que ele libera. Toque na carta para ver o personagem. Sem spoilers do terceiro semestre.</p>
   <div class="aviso"><span class="selo">Atenção</span><span>Para liberar o terceiro semestre, a parte nova do Royal, o Akechi precisa estar no rank 8 e o Maruki no rank 9 até 18 de novembro. A Kasumi também tem prazo: rank 5 até 18 de dezembro.</span></div>
   <p class="dica"><strong>Dica:</strong> leve uma Persona da mesma arcana nos encontros. Assim cada encontro vale mais pontos.</p>
 {chr(10).join(blocos)}
@@ -137,6 +145,7 @@ def main():
 {fontes}
   </ul>
 </main>
+<script src="/carta.js" defer></script>
 ''' + rodape
     open(os.path.join(SITE, 'persona-5-royal', 'confidants', 'index.html'), 'w', encoding='utf-8').write(lista)
     print('Confidants:', len(CONFIDANTS), '| com carta:', sum(1 for p in CONFIDANTS if p['carta']))

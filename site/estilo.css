@@ -294,3 +294,12 @@ body.tema-p5 {
 .tema-p5 .sl-carta { border-color: #FF5A5F; }
 .artigo .sl-alerta { margin-top: 6px; font-size: 14px; color: #FFD43B; }
 .tema-p5 .artigo .sl-alerta { color: #FF8A8E; }
+
+/* Carta que vira, versão pequena (lista de Confidants) */
+.flip.flip-pequena { width: 96px; }
+.sl-carta.com-imagem .flip-frente img { width: 96px; height: auto; border-radius: 8px; }
+.flip-pequena .flip-verso { padding: 0; }
+.flip-pequena .flip-verso img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 0; }
+.flip-numero { display: flex; align-items: center; justify-content: center; width: 96px; height: 160px; border: 1.5px dashed #FF5A5F; border-radius: 8px; background: #1C1C1C; font-family: var(--titulo); font-size: 26px; color: #FF5A5F; }
+.tema-p5 .flip-verso::after { box-shadow: inset 0 0 0 2px #FF5A5F; }
+.tema-p5 .flip-verso { background: #141414; border-color: #000; }
