@@ -28,7 +28,7 @@ SOCIAL_LINKS = [
     s('keisuke', 'Keisuke Hiraga', 'A Fortuna', 'Fortune', 'X', 'fortune.png', 'Escola Gekkoukan', 'Colega do clube de artes.',
       'A partir de 17 de junho, entrando no clube de artes.', 'Terça, quarta e quinta, depois da aula.', 'Libera a fusão de Lakshmi.'),
     s('bebe', 'Bebe', 'A Temperança', 'Temperance', 'XIV', 'temperance.png', 'Escola Gekkoukan', 'Aluno de intercâmbio francês, apaixonado pela cultura japonesa.',
-      'A partir de 26 de maio, na sala de economia doméstica. Exige Academics (Estudos) nível 2.', 'Terça, quarta e sexta, depois da aula.', 'Libera a fusão de Yurlungur.'),
+      'A partir de 26 de maio, na sala de economia doméstica. Exige Academics (Estudos) nível 2 e o rank 3 do Social Link de Bunkichi e Mitsuko. Comece até 8 de junho, ou perde.', 'Terça, quarta e sexta, depois da aula.', 'Libera a fusão de Yurlungur.'),
     s('nozomi', 'Nozomi Suemitsu', 'A Lua', 'Moon', 'XVIII', 'moon.png', 'Escola Gekkoukan', 'Aluno obcecado por comida.',
       'Exige Charm (Charme) nível 2, passar no quiz de comida e levar o Odd Morsel, encontrado nos baús do Tártaro.', 'Todos os dias.', 'Libera a fusão de Sandalphon.'),
     s('maya', 'Maya', 'O Eremita', 'Hermit', 'IX', 'hermit.png', 'Pela cidade', 'Uma jogadora que você conhece no jogo on-line.',
