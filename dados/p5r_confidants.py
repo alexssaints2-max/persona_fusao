@@ -1,4 +1,4 @@
-"""Confidants do Persona 5 Royal, sem spoilers do terceiro semestre.
+"""Confidants do Persona 5 Royal.
 carta: arquivo em ferramentas/cartas_p5r/ (None = ainda sem carta)."""
 
 def c(slug, nome, arcana, arcana_en, numero, carta, grupo, desc, inicio, beneficio, romance=False, alerta=None):

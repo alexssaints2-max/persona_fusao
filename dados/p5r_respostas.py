@@ -378,7 +378,7 @@ RESPOSTAS = {
   dias='Quarta e sábado à noite. De meados de julho a meados de agosto, também terça e sábado.',
   local='Kichijoji, no bar de dardos e sinuca.',
   inicio='Começa em 10 de junho, com a história.',
-  recompensa='No rank 10, libera a fusão de Metatron. Os ranks 9 e 10 dão as habilidades Endure e Protect ao Akechi.',
+  recompensa='No rank 10, libera a fusão de Metatron e a evolução final da Persona do Akechi, Hereward. Os ranks 9 e 10 dão as habilidades Endure e Protect a ele.',
   alerta='Chegue ao rank 8 antes de 18 de novembro. Sem isso, o Confidant trava e você perde o terceiro semestre, a parte nova do Royal.',
   ranks=[
     ('1', [livre('O rank 1 vem com a história. Nenhuma resposta muda os pontos.')]),
@@ -415,13 +415,23 @@ RESPOSTAS = {
     ]),
     ('6 → 7', [
       r('You have to be indirect, but precise, to land it in the pocket…', 'Tem que ser indireto, mas preciso, para encaçapar…', "That's why it's so fun.", 'É por isso que é tão divertido.', 3),
+      e(None, 'Quando ele pergunta o que vocês são um para o outro:', [
+        ("You're my rival.", 'Você é meu rival.', 'A resposta certa neste momento.')]),
       r("I'm impressed that you beat me. You've become quite skilled.", 'Estou impressionado que você me venceu. Você ficou bem habilidoso.', "I couldn't let myself lose.", 'Eu não podia me deixar perder.', 3),
     ]),
     ('7 → 8', [
       r('If we had fought to the end, do you see yourself winning?', 'Se a gente tivesse lutado até o fim, você acha que venceria?', "I definitely wouldn't lose.", 'Com certeza eu não perderia.', 3),
       r("You're the one person I refuse to lose to.", 'Você é a única pessoa para quem eu me recuso a perder.', "Really hate losing, don't you?", 'Você odeia perder mesmo, né?', 2),
+      e(None, 'Depois da batalha contra ele no Mementos, ele faz uma proposta:', [
+        ('I accept.', 'Eu aceito.', 'Escolha esta. Sem ela, a Persona final do Akechi fica bloqueada.')]),
     ]),
-    ('8 → 10', [livre('Os ranks 9 e 10 acontecem com a história, e as escolhas mudam o final. Para não estragar a surpresa, não mostramos essas escolhas aqui.')]),
+    ('9 e 10', [
+      livre('Os ranks 9 e 10 vêm com a história, desde que você tenha chegado ao rank 8 antes de 18 de novembro.'),
+      e(None, 'Depois de garantir a rota até o tesouro do Shido:', [
+        ('I want to keep our promise.', 'Quero cumprir a nossa promessa.', 'Escolha esta. Libera uma conversa extra mais tarde.')]),
+      e(None, 'No terceiro semestre, em 2 de fevereiro:', [
+        ("We're stopping Maruki.", 'Vamos impedir o Maruki.', 'Escolha esta para seguir até o final verdadeiro.')]),
+    ]),
   ]),
 'kasumi': dict(
   dias='Na hora do almoço, na escola, e depois da aula, em Kichijoji. Em junho, setembro, outubro e novembro, só às quartas. Em julho, agosto e dezembro, às vezes também às quintas e domingos.',
@@ -459,19 +469,19 @@ RESPOSTAS = {
       r("I'd forgotten how it felt to work that hard on someone else's behalf...", 'Eu tinha esquecido como é se esforçar tanto por outra pessoa...', "That's important.", 'Isso é importante.', 3),
       r('Was there anything else you wanted to try, Senpai?', 'Tem mais alguma coisa que você queria tentar, Senpai?', 'Swimming.', 'Natação.', 3, '"Gymnastics." (ginástica) também dá +3.', lig=True),
     ]),
-    ('5 → 6', [livre('Sem escolhas que mudem os pontos (só na ligação: "You have to face it." ou "So what if it is?", +2).')], 'spoiler'),
+    ('5 → 6', [livre('Sem escolhas que mudem os pontos (só na ligação: "You have to face it." ou "So what if it is?", +2).')]),
     ('6 → 7', [
       r('Siiigh...', 'Aaai...', 'You okay?', 'Tudo bem?', 2),
       r("I'm just worthless after all…", 'No fim, eu não valho nada…', "That isn't true.", 'Isso não é verdade.', 3),
       r('Senpai, will you go out with me again?', 'Senpai, sai comigo de novo?', 'Of course.', 'Claro.', 3, '"Another love confession?" (outra declaração de amor?) também dá +3.'),
       r('You might be just as tough as Kasumi... Amazing.', 'Você pode ser tão durona quanto a Kasumi... Incrível.', 'I love a good challenge.', 'Adoro um bom desafio.', 2, lig=True),
-    ], 'spoiler'),
+    ]),
     ('7 → 8', [
       r("Well, I guess it's important to have a balanced diet...?", 'Bem, acho que é importante ter uma alimentação equilibrada...?', 'Walk up to Sumire', 'Ir até a Sumire', 3),
       r("I don't even know if I'm worth showing off, let alone how to do it...", 'Nem sei se eu mereço aparecer, quanto mais como fazer isso...', "I'm here for you.", 'Estou aqui por você.', 3),
       r('Um, what do you think?', 'Hum, o que você acha?', "I'm in love.", 'Estou apaixonado.', 3),
       r("I don't think that'd change how I feel about it.", 'Não acho que isso mudaria o que eu sinto.', 'Sounds like progress.', 'Parece um progresso.', 3),
-    ], 'spoiler'),
+    ]),
     ('8 → 9', [
       r("I hope it's not too much trouble.", 'Espero que não seja muito incômodo.', "It's no problem.", 'Não é problema nenhum.', 3, '"We\'ll call it holiday hours." também dá +3.'),
       r("I'd like you to be there when I do... Is that okay?", 'Queria que você estivesse lá quando eu fizer isso... Pode ser?', 'Definitely.', 'Com certeza.', 3, '"Of course." também dá +3.'),
@@ -481,11 +491,11 @@ RESPOSTAS = {
       e('(ela se declara)', '(ela se declara)', [
         ('I love you too.', 'Eu também te amo.', 'Caminho do romance'),
         ("Let's stay friends, okay?", 'Vamos continuar amigos, tá?', 'Caminho da amizade')]),
-    ], 'spoiler'),
+    ]),
     ('9 → 10', [
       r('I genuinely can\'t thank you enough.', 'Sinceramente, não tenho como te agradecer.', 'You did all the work.', 'Você fez tudo.', 3, 'As outras opções também dão +3.'),
       r('I want to keep my promise with her.', 'Quero cumprir a minha promessa com ela.', "I'm counting on you.", 'Conto com você.', 3),
-    ], 'spoiler'),
+    ]),
   ]),
 'maruki': dict(
   dias='Segunda, terça, quarta e sexta, de dia.',

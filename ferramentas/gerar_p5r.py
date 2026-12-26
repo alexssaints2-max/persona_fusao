@@ -51,7 +51,7 @@ def main():
     <div class="destaque-texto">
       <p class="chapeu">Persona 5 Royal</p>
       <h1>Persona 5 Royal em português</h1>
-      <p class="sub">Calculadora de fusão, todos os Confidants e as respostas das aulas e provas. Tudo em português e sem spoilers do terceiro semestre.</p>
+      <p class="sub">Calculadora de fusão, todos os Confidants e as respostas das aulas e provas. Tudo em português, inclusive o terceiro semestre.</p>
       <div class="botoes">
         <a class="botao botao-ouro" href="/persona-5-royal/confidants/">Ver os Confidants</a>
         <a class="botao botao-contorno" href="/persona-5-royal/aulas-e-provas/">Aulas e provas</a>
@@ -142,7 +142,7 @@ def main():
   <p class="trilha"><a href="/persona-5-royal/">Persona 5 Royal</a> › Confidants</p>
   <p class="chapeu">Persona 5 Royal</p>
   <h1>Os Confidants do Persona 5 Royal</h1>
-  <p class="lead">Quem é cada Confidant, quando e onde começar, e o que ele libera. Toque na carta para ver o personagem. Sem spoilers do terceiro semestre.</p>
+  <p class="lead">Quem é cada Confidant, quando e onde começar, e o que ele libera. Toque na carta para ver o personagem.</p>
   <div class="aviso"><span class="selo">Atenção</span><span>Para liberar o terceiro semestre, a parte nova do Royal, o Akechi precisa estar no rank 8 e o Maruki no rank 9 antes de 18 de novembro. A Kasumi também tem prazo: rank 5 até 18 de dezembro.</span></div>
   <p class="dica"><strong>Dica:</strong> leve uma Persona da mesma arcana nos encontros. Assim cada encontro vale mais pontos.</p>
 {chr(10).join(blocos)}
