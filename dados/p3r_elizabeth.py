@@ -112,4 +112,6 @@ NOMES_PT = {
     'Cure Water': 'Água de cura',
     'Steel Pipe': 'Tubo de aço',
     'Nihil Cloth': 'Pano de Nihil',
+    'Bufula Gem': 'Gema de bufula',
 }
+# Regra das legendas oficiais: "<Nome> Gem" vira "Gema de <nome>".

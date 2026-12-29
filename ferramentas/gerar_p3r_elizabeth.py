@@ -9,7 +9,10 @@ e = html.escape
 
 def item(rec):
     t = e(rec)
-    for en, pt in NOMES_PT.items():
+    nomes = dict(NOMES_PT)
+    for m in re.finditer(r"([A-Z][a-z]+) Gem\b", rec):
+        nomes.setdefault(m.group(0), f'Gema de {m.group(1).lower()}')
+    for en, pt in nomes.items():
         if en in rec:
             t = t.replace(e(en), f'{e(pt)} <span class="en" lang="en">({e(en)})</span>', 1)
             break
