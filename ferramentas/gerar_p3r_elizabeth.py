@@ -3,8 +3,17 @@ import html, os, re, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(RAIZ, 'site')
 sys.path.insert(0, os.path.join(RAIZ, 'dados'))
-from p3r_elizabeth import P  # noqa: E402
+from p3r_elizabeth import P, NOMES_PT  # noqa: E402
 e = html.escape
+
+
+def item(rec):
+    t = e(rec)
+    for en, pt in NOMES_PT.items():
+        if en in rec:
+            t = t.replace(e(en), f'{e(pt)} <span class="en" lang="en">({e(en)})</span>', 1)
+            break
+    return t
 
 GRUPOS = [('maio', 'A partir de 10 de maio', range(1, 18)), ('junho', 'A partir de 13 de junho', range(18, 30)),
           ('julho', 'A partir de 9 de julho', range(30, 51)), ('agosto', 'A partir de 8 de agosto', range(51, 65)),
@@ -30,7 +39,7 @@ def main():
             _, en, pt, como, libera, prazo, rec = d[n]
             cls = ' class="perdivel"' if prazo else ''
             pz = f'<strong>até {e(prazo)}</strong>' if prazo else 'sem prazo'
-            linhas.append(f'      <tr id="pedido-{n}"{cls}><td>{n}</td><td><strong>{e(pt)}</strong><br><span class="en" lang="en">{e(en)}</span></td><td>{e(como)}<br><span class="libera">Libera: {e(libera)}</span></td><td>{pz}</td><td>{e(rec)}</td></tr>')
+            linhas.append(f'      <tr id="pedido-{n}"{cls}><td>{n}</td><td><strong>{e(pt)}</strong><br><span class="en" lang="en">{e(en)}</span></td><td>{e(como)}<br><span class="libera">Libera: {e(libera)}</span></td><td>{pz}</td><td>{item(rec)}</td></tr>')
         blocos.append(f'''  <h2 id="{slug}">{e(titulo)}</h2>
   <div class="tabela-caixa">
   <table class="tabela-pedidos">
@@ -46,7 +55,7 @@ def main():
   <h1>Os pedidos da Elizabeth</h1>
   <p class="lead">Os 101 pedidos (requests) que a Elizabeth faz na Velvet Room: como cumprir cada um, quando ele libera, o prazo dos que podem ser perdidos e a recompensa.</p>
   <div class="aviso"><span class="selo">Atenção</span><span>Os pedidos com prazo somem se você não entregar a tempo. Eles estão destacados nas tabelas: {resumo}.</span></div>
-  <p class="dica"><strong>Como funciona:</strong> os pedidos começam na noite de 10 de maio, depois da luta contra a Priestess. Fale com a Elizabeth na Velvet Room para aceitar. Dá para aceitar vários de uma vez, e muitos só aparecem depois que você entrega o anterior. A maioria é no Tártaro, mas vários pedem itens dos colegas do dormitório: fale com eles à noite. Os nomes de itens e Personas estão como no jogo em inglês.</p>
+  <p class="dica"><strong>Como funciona:</strong> os pedidos começam na noite de 10 de maio, depois da luta contra a Priestess. Fale com a Elizabeth na Velvet Room para aceitar. Dá para aceitar vários de uma vez, e muitos só aparecem depois que você entrega o anterior. A maioria é no Tártaro, mas vários pedem itens dos colegas do dormitório: fale com eles à noite. Os itens aparecem com o nome oficial em português e, entre parênteses, o nome em inglês. Os que ainda estão só em inglês são os que ainda não confirmamos na versão em português. Os títulos dos pedidos em português são tradução da Sala de Veludo e podem estar um pouco diferentes do jogo.</p>
   <p class="outros"><strong>Ir para:</strong> {indice}</p>
 {chr(10).join(blocos)}
   <p>Para os pedidos de fusão, use a <a href="/calculadora/pt-br/p3r/personas">calculadora de fusão do P3R</a>.</p>

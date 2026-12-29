@@ -105,3 +105,11 @@ P = [
  (100,'Bring me a Bloody Button.','Traga um Bloody Button','Espere uns 5 minutos num andar do Tártaro até o Reaper aparecer e derrote-o.','2/1',None,'Divine Pillar'),
  (101,'Take out the ultimate adversary.','Derrote o adversário supremo','Sozinho, enfrente a Monad Door do andar 255 depois de cumprir todos os outros.','6/1',None,'Omnipotent Orb'),
 ]
+
+# Nomes oficiais em português (legendas oficiais do P3R), confirmados no jogo ou em guia brasileiro.
+# Chave: nome em inglês como aparece em P. Valor: nome oficial em português.
+NOMES_PT = {
+    'Cure Water': 'Água de cura',
+    'Steel Pipe': 'Tubo de aço',
+    'Nihil Cloth': 'Pano de Nihil',
+}
