@@ -341,3 +341,13 @@ body.tema-p3 {
 .grade-texto { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 @media (min-width: 900px) { .grade-texto { grid-template-columns: repeat(3, 1fr); } }
 .grade-texto .ferramenta .desc strong { font-size: inherit; display: inline; }
+
+/* Pedidos da Elizabeth */
+.tabela-pedidos td { vertical-align: top; }
+.tabela-pedidos .en { font-size: 0.85rem; opacity: 0.75; }
+.tabela-pedidos .libera { font-size: 0.85rem; opacity: 0.8; }
+.tabela-pedidos tr.perdivel td { background: rgba(255, 90, 95, 0.14); }
+.tabela-pedidos tr.perdivel td:first-child { box-shadow: inset 3px 0 0 #FF5A5F; }
+.tabela-pedidos tr:target td { background: rgba(111, 195, 255, 0.22); }
+.tabela-pedidos th:first-child, .tabela-pedidos td:first-child { width: 3rem; }
+.tabela-pedidos th:nth-child(4), .tabela-pedidos td:nth-child(4) { width: 6rem; }
