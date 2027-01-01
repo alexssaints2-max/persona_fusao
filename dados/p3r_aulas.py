@@ -11,9 +11,9 @@ MESES = [
     ('maio', 'Maio', [
         a('6/5', 'Qual peça ajuda a gerar a energia do trem?', 'A pantograph', 'O pantógrafo'),
         a('13/5', 'Qual instrumento foi usado no experimento?', 'The pendulum', 'O pêndulo'),
-        a('15/5', 'Qual é o nome popular da "doença de maio"?', 'May Blues', 'Melancolia de maio'),
+        a('15/5', 'Qual é o nome popular da "doença de maio"?', 'May Blues', 'Tristeza de maio'),
         prova('Provas do meio do semestre', '19 a 22 de maio', None, None, None, [
-            ('19/5', 1, 'Qual é a outra expressão comum para a "doença de maio"?', 'May Blues', 'Melancolia de maio'),
+            ('19/5', 1, 'Qual é a outra expressão comum para a "doença de maio"?', 'May Blues', 'Tristeza de maio'),
             ('20/5', 1, 'Qual instrumento Foucault usou para mostrar a rotação da Terra?', 'A pendulum', 'Um pêndulo'),
             ('21/5', 1, 'O que o pantógrafo gera?', 'Electricity', 'Eletricidade'),
             ('22/5', 1, 'Em que período os sambaquis (middens) eram mais comuns?', 'Jomon', 'No período Jomon'),
